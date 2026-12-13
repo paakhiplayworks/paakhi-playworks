@@ -1,0 +1,65 @@
+
+/* Paakhi Playworks: indie app studio redesign */
+.studio-hero{min-height:590px}
+.hero-actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.secondary-button{display:inline-flex;align-items:center;gap:10px;padding:14px 20px;border:1px solid #b9c9f1;border-radius:999px;background:#ffffffb8;color:#244078;font-weight:900}
+.secondary-button:hover{background:#fff;transform:translateY(-2px)}
+.studio-intro{max-width:1180px;margin:0 auto;padding:64px 24px 42px}
+.direction-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:28px}
+.direction-card{padding:28px 30px;border-radius:26px;border:1px solid #fff;background:#ffffffb8;box-shadow:0 12px 30px #26335c0b;transition:transform .2s}
+.direction-card:hover{transform:translateY(-5px)}
+.direction-icon{font-size:32px;display:block;margin-bottom:18px}
+.direction-label{font-size:10px;font-weight:1000;letter-spacing:1.8px;color:#6978a7}
+.direction-card h3{font-size:30px;margin:6px 0 8px;letter-spacing:-1px}
+.direction-card p{max-width:460px;line-height:1.65;color:#505b83;font-weight:650;margin:0 0 20px}
+.direction-link{font-weight:1000;color:var(--blue)}
+.games-direction{background:linear-gradient(135deg,#f0f5ff,#fff)}
+.tools-direction{background:linear-gradient(135deg,#f6f0ff,#fff)}
+.studio-games{margin-top:0}
+.studio-game-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.studio-game-grid .game-card{padding-bottom:12px}
+.studio-game-grid .game-info h4{font-size:15px;line-height:1.2;min-height:36px}
+.studio-game-grid .game-info p:not(.card-desc){min-height:20px}
+.status-label{display:inline-block;margin-top:12px;padding:5px 10px;border-radius:999px;background:#f0edff;color:#6950b5;font-size:10px;font-weight:1000;letter-spacing:.5px;text-transform:uppercase}
+.section-footnote{font-size:13px;color:#737b9b;text-align:center;margin:18px 0 0;font-weight:700}
+.utilities-section{padding:76px clamp(18px,5vw,70px);background:linear-gradient(135deg,#f4f0ff,#f4f8ff 60%,#fff8f3)}
+.utilities-heading{max-width:1180px;margin:0 auto 28px;display:flex;justify-content:space-between;align-items:end;gap:20px}
+.utilities-heading h2{font-size:clamp(34px,4vw,46px);letter-spacing:-1.5px;margin:8px 0}
+.utilities-heading p{margin:0;color:#687092;font-weight:700;font-size:16px}
+.privacy-pill{padding:9px 14px;border-radius:999px;background:#e8f7ed;color:#237447;font-size:12px;font-weight:900;white-space:nowrap}
+.utility-feature{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1.1fr .9fr;gap:34px;align-items:center;background:#fff;border:1px solid #fff;border-radius:28px;padding:clamp(22px,4vw,42px);box-shadow:0 16px 40px #26335c0c}
+.utility-icon{width:54px;height:54px;display:grid;place-items:center;border-radius:17px;background:#f0eaff;font-size:27px;margin-bottom:14px}
+.utility-category{font-size:10px;letter-spacing:1.8px;font-weight:1000;color:#765bd0}
+.utility-copy h3{font-size:clamp(30px,4vw,40px);letter-spacing:-1.2px;margin:5px 0 10px}
+.utility-copy>p{font-size:15px;line-height:1.7;color:#505777;font-weight:650}
+.utility-points{padding-left:20px;color:#505777;font-size:13px;line-height:1.8;font-weight:700}
+.utility-actions{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:20px}
+.privacy-note{font-size:11px!important;color:#8389a4!important;margin-top:15px}
+.utility-preview{border:1px solid #e9e4fa;border-radius:22px;padding:18px;background:linear-gradient(145deg,#fbfaff,#f5f3ff)}
+.preview-top{display:flex;justify-content:space-between;gap:10px;align-items:center;font-weight:1000;font-size:13px;color:#33295a}
+.preview-live{font-size:9px;letter-spacing:1px;color:#27804c;background:#e6f7ed;padding:5px 8px;border-radius:999px}
+.preview-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}
+.preview-grid div{min-height:112px;border:1px solid #ece8fa;border-radius:15px;background:#fff;padding:14px;font-size:22px}
+.preview-grid b,.preview-grid small{display:block}
+.preview-grid b{font-size:13px;margin-top:8px;color:#302a51}
+.preview-grid small{font-size:10px;color:#77728e;margin-top:2px}
+.preview-foot{border-top:1px solid #e6e0f5;padding-top:12px;font-size:11px;color:#77728e;font-weight:800}
+.docimage-embed{max-width:1180px;margin:28px auto 0;background:#fff;border:1px solid #e8e4f6;border-radius:22px;overflow:hidden;box-shadow:0 12px 36px rgba(106,75,216,.08)}
+.embed-heading{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:20px 24px}
+.embed-heading h3{margin:5px 0 0;font-size:20px}
+.docimage-embed iframe{display:block;width:100%;height:860px;border:0;background:#fff}
+.embed-note{font-size:12px;color:#77728e;text-align:center;margin:0;padding:13px;border-top:1px solid #eeeaf7}
+.embed-note a{color:#6a4bd8;font-weight:900}
+.about-studio{padding:68px 20px 76px;max-width:1180px;margin:0 auto}
+.about-studio .section-heading{max-width:760px;margin:0 auto 28px}
+.about-studio .section-heading p{line-height:1.7}
+.studio-values{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.studio-values>div{padding:22px;border-radius:20px;background:#ffffffb8;border:1px solid #fff;text-align:center}
+.studio-values span{font-size:27px;display:block;margin-bottom:8px}
+.studio-values b{font-size:15px}.studio-values p{font-size:12px;line-height:1.55;color:#6a7092;margin:7px 0 0}
+@media(max-width:900px){.studio-game-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.utility-feature{grid-template-columns:1fr}.utilities-heading{align-items:flex-start;flex-direction:column}}
+@media(max-width:600px){.studio-hero{min-height:650px}.hero-actions{gap:9px}.secondary-button{padding:12px 15px;font-size:13px}.studio-intro{padding:48px 16px 26px}.direction-grid{grid-template-columns:1fr;gap:12px}.direction-card{padding:22px}.direction-card h3{font-size:26px}.studio-game-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.studio-game-grid .game-info h4{font-size:13px;min-height:42px}.utilities-section{padding:52px 13px}.utilities-heading{margin-bottom:20px}.utilities-heading p{font-size:14px}.privacy-pill{white-space:normal}.utility-feature{padding:20px 16px;gap:20px}.utility-actions{gap:12px}.utility-actions .play-button{padding:12px 15px;font-size:12px}.utility-preview{padding:13px}.docimage-embed{border-radius:15px}.embed-heading{align-items:flex-start;padding:16px;flex-direction:column}.docimage-embed iframe{height:790px}.about-studio{padding:50px 15px}.studio-values{grid-template-columns:1fr}.studio-values>div{padding:18px}}
+
+/* All listed games are currently live. */
+.available-label{background:#e8f7ee;color:#24764a}
+.game-card.is-live .live-badge{display:inline-flex}
