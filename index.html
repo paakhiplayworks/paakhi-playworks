@@ -30,7 +30,7 @@
 <a class="brand" href="#home" aria-label="Paakhi Playworks home"><span class="brand-mark"><img src="/assets/brand-mark.jpg" alt=""></span><span>Paakhi<br>Playworks</span></a>
 <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false">☰</button>
 <nav class="nav-links" aria-label="Main navigation">
-<a class="active" href="#home">Home</a><a href="#games">Games</a><a href="https://www.paakhiplayworks.com/tools/docimagestudio.html">Utilities</a><a href="#blog">Blog</a><a href="#about">About</a><a href="#contact">Contact</a>
+<a class="active" href="#home">Home</a><a href="#games">Games</a><a href="https://www.paakhiplayworks.com/tools/docimagestudio.html">Utilities</a><a href="/blog/">Blog</a><a href="#about">About</a><a href="#contact">Contact</a>
 </nav>
 <a class="play-button top-play" href="#explore">Explore <span class="button-arrow">↗</span></a>
 </header>
@@ -78,36 +78,9 @@
 </div>
 </section>
 <section class="about-studio" id="about"><div class="section-heading"><span class="section-kicker">A SMALL INDEPENDENT STUDIO</span><h2>Curiosity is our starting point.</h2><p>Paakhi Playworks is an independent app studio exploring two simple ideas: make play more rewarding, and make everyday digital tasks less complicated.</p></div><div class="studio-values"><div><span>💡</span><b>Thoughtful by design</b><p>Clear experiences, useful details and care in the little things.</p></div><div><span>🧩</span><b>Built around curiosity</b><p>We like problems that invite people to explore, learn and experiment.</p></div><div><span>🌱</span><b>Always improving</b><p>We build, test, listen and keep making our products better.</p></div></div></section>
-
-<section class="studio-blog" id="blog">
-  <div class="section-heading">
-    <span class="section-kicker">THE PAAKHI PLAYWORKS BLOG</span>
-    <h2>Ideas, stories &amp; behind the scenes <span class="heading-star">✦</span></h2>
-    <p>Notes on building games, creating useful tools and exploring the ideas behind our products.</p>
-  </div>
-  <article class="blog-feature-card">
-    <div class="blog-feature-date">NOVEMBER 3, 2026</div>
-    <h3>I Built a Number Series Puzzle Game for Android – Here's How It Works</h3>
-    <p>The story behind Next Up: a free Android number series puzzle game with 100+ levels, built to keep your reasoning sharp.</p>
-    <span class="blog-read-link">Featured story</span>
-  </article>
-  <p class="blog-note">More stories and product updates coming soon.</p>
-</section>
-<style>
-.studio-blog{padding:88px max(6vw,24px);background:linear-gradient(180deg,#f8f6ff 0%,#fffaf7 100%)}
-.studio-blog .section-heading{max-width:900px;margin:0 auto 28px;text-align:left}
-.blog-feature-card{max-width:900px;margin:0 auto;background:#fff;border-radius:24px;padding:34px 36px;box-shadow:0 14px 40px rgba(34,38,91,.07);border-bottom:3px solid #d8e4ff}
-.blog-feature-date{font-size:.82rem;font-weight:900;letter-spacing:.12em;color:#6078ad;margin-bottom:14px}
-.blog-feature-card h3{font-size:clamp(1.45rem,3vw,2.1rem);line-height:1.2;color:#2364e8;margin:0 0 14px}
-.blog-feature-card p{font-size:1.05rem;line-height:1.65;color:#4d5d82;margin:0 0 18px}
-.blog-read-link{font-weight:900;color:#2364e8;text-decoration:none;border-bottom:2px solid #c8d9ff;padding-bottom:4px}
-.blog-note{max-width:900px;margin:18px auto 0;color:#65718f;font-size:.92rem}
-@media(max-width:600px){.studio-blog{padding:60px 20px}.blog-feature-card{padding:26px 22px}}
-</style>
-
 <section class="adventure" id="contact"><div class="adventure-art"></div><div class="adventure-content"><span class="section-kicker">HAVE AN IDEA OR FEEDBACK?</span><h2>Let's make useful<br>things together.</h2><p>Found a bug, have a suggestion or want to say hello?</p><a class="play-button download-button" href="mailto:paakhiplayworks@gmail.com">Get in touch ↗</a><small>Paakhi Playworks · Independent apps, made with care.</small></div></section>
 </main>
-<footer><a class="footer-brand" href="#home">✦ Paakhi Playworks</a><span>Independent games &amp; useful tools.</span><div><a href="#games">Games</a><a href="https://www.paakhiplayworks.com/tools/docimagestudio.html">Utilities</a><a href="#blog">Blog</a><a href="#about">About</a><a href="mailto:paakhiplayworks@gmail.com">Contact</a></div></footer>
+<footer><a class="footer-brand" href="#home">✦ Paakhi Playworks</a><span>Independent games &amp; useful tools.</span><div><a href="#games">Games</a><a href="https://www.paakhiplayworks.com/tools/docimagestudio.html">Utilities</a><a href="/blog/">Blog</a><a href="#about">About</a><a href="mailto:paakhiplayworks@gmail.com">Contact</a></div></footer>
 <script>
 (()=>{const toggle=document.querySelector('.menu-toggle'),nav=document.querySelector('.nav-links');if(toggle&&nav){toggle.addEventListener('click',()=>{const open=nav.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open));toggle.setAttribute('aria-label',open?'Close navigation':'Open navigation')});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');toggle.setAttribute('aria-expanded','false')}));}})();
 </script>

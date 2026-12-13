@@ -20,6 +20,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900;1000&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/studio.css">
 </head>
 <body>
   <header class="topbar">
@@ -31,14 +32,15 @@
     <nav class="nav-links" aria-label="Main navigation">
       <a href="/">Home</a>
       <a href="/#games">Games</a>
+      <a href="https://www.paakhiplayworks.com/tools/docimagestudio.html">Utilities</a>
       <a class="active" href="/blog/">Blog</a>
       <a href="/#about">About</a>
       <a href="/#contact">Contact</a>
     </nav>
-    <a class="play-button top-play" href="/#games"><span class="play-triangle">▶</span> Explore Games</a>
+    <a class="play-button top-play" href="/#games">Explore <span class="button-arrow">↗</span></a>
   </header>
 
-  <main class="page">
+  <main class="page blog-page">
     <div class="article">
       <span class="section-kicker">THE PAAKHI PLAYWORKS BLOG</span>
       <h1>Blog</h1>
@@ -55,10 +57,13 @@
 
   <footer>
     <a class="footer-brand" href="/">✦ Paakhi Playworks</a>
-    <span>Made for curious minds, everywhere.</span>
-    <div><a href="/#games">Games</a><a href="/blog/">Blog</a><a href="/#about">About</a><a href="mailto:paakhiplayworks@gmail.com">Contact</a></div>
+    <span>Independent games &amp; useful tools.</span>
+    <div><a href="/#games">Games</a>
+      <a href="https://www.paakhiplayworks.com/tools/docimagestudio.html">Utilities</a><a class="active" href="/blog/">Blog</a><a href="/#about">About</a><a href="mailto:paakhiplayworks@gmail.com">Contact</a></div>
   </footer>
   <script src="/analytics.js" defer></script>
-  <script src="/script.js"></script>
+  <script>
+  (()=>{const toggle=document.querySelector('.menu-toggle'),nav=document.querySelector('.nav-links');if(toggle&&nav){toggle.addEventListener('click',()=>{const open=nav.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open));toggle.setAttribute('aria-label',open?'Close navigation':'Open navigation')});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');toggle.setAttribute('aria-expanded','false')}));}})();
+  </script>
 </body>
 </html>
