@@ -2,6 +2,18 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>DocImageStudio by Paakhi Playworks</title>
+<!-- Google Analytics 4: replace this with the Web stream Measurement ID (format: G-XXXXXXXXXX). -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-WJXLE9R7YM"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-WJXLE9R7YM', { send_page_view: true });
+  // Keep event names and parameters consistent for GA4 reporting.
+  window.trackDix = function(eventName, params) {
+    try { if (typeof gtag === 'function') gtag('event', eventName, params || {}); } catch (e) {}
+  };
+</script>
 <style>
 :root{--bg:#ffffff;--card:#ffffff;--tx:#241f3a;--mu:#6e6a86;--pr:#6a4bd8;--bt:#ffffff;--bd:#e8e4f6;--soft:#f8f6ff;--line:#d9d0f7;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box}html,body{margin:0}
@@ -90,6 +102,8 @@ h2{font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:var(--pr);
 const $=s=>document.querySelector(s),PD=PDFLib;
 pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 const fmt=n=>n>1048576?(n/1048576).toFixed(2)+' MB':Math.max(1,Math.round(n/1024))+' KB';
+const track=(name,params={})=>{try{window.trackDix&&window.trackDix(name,{app_name:'DocImageStudio',...params})}catch(e){}};
+const fileMeta=fs=>({file_count:fs.length,file_types:[...new Set(fs.map(f=>(f.type||f.name.split('.').pop()||'unknown').toLowerCase()))].join(','),total_input_bytes:fs.reduce((n,f)=>n+f.size,0)});
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const toast=m=>{const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display='none',2800)};
 const cv=(w,h)=>{const c=document.createElement('canvas');c.width=Math.max(1,w|0);c.height=Math.max(1,h|0);return c};
@@ -230,17 +244,18 @@ function home(){
  <div class="drop" id="dz"><b>Drop files here</b><div class="mu" style="margin:2px 0 12px">or pick them from your device</div><button class="btn" id="pick">Choose files</button><div class="chips" id="chips"></div></div>
  <input class="search" id="q" placeholder="Search tools: merge, convert, compress…" style="margin-bottom:0"><div id="tl">${sections()}</div>${contactBlock()}`;
  wire($('#main'));const inp=document.createElement('input');inp.type='file';inp.multiple=true;inp.accept='.pdf,'+IMGACC;
- const got=fs=>{pending=[...fs];const pdf=pending.every(f=>/pdf$/i.test(f.type)||/\.pdf$/i.test(f.name)),img=pending.every(f=>f.type.startsWith('image/'));
+ const got=fs=>{pending=[...fs];track('quickstart_file_selected',fileMeta(pending));const pdf=pending.every(f=>/pdf$/i.test(f.type)||/\.pdf$/i.test(f.name)),img=pending.every(f=>f.type.startsWith('image/'));
   const ids=pdf?['merge','split','organize','edit','compress','pdf2img']:img?['st-collage','resize','img2pdf','imgconv','imgcompress']:[];
   $('#chips').innerHTML=ids.length?'<div class="mu" style="width:100%">'+pending.length+' file'+(pending.length>1?'s':'')+' selected. Open with:</div>'+ids.map(i=>`<button data-t="${i}">${tool(i).n}</button>`).join(''):'<span class="mu">Please choose files of one kind (all PDFs or all images).</span>';wire($('#chips'))};
  inp.onchange=()=>got(inp.files);$('#pick').onclick=()=>inp.click();
  const dz=$('#dz');dz.ondragover=e=>{e.preventDefault();dz.classList.add('over')};dz.ondragleave=()=>dz.classList.remove('over');dz.ondrop=e=>{e.preventDefault();dz.classList.remove('over');got(e.dataTransfer.files)};
- $('#q').oninput=e=>{const q=e.target.value.toLowerCase().trim(),r=T.filter(t=>(t.n+' '+t.d).toLowerCase().includes(q)).map(t=>t.id);$('#tl').innerHTML=!q?sections():r.length?cards(r):'<p class="mu">No tools match.</p>';wire($('#tl'))};
+ $('#q').oninput=e=>{const q=e.target.value.toLowerCase().trim(),r=T.filter(t=>(t.n+' '+t.d).toLowerCase().includes(q)).map(t=>t.id);$('#tl').innerHTML=!q?sections():r.length?cards(r):'<p class="mu">No tools match.</p>';if(q)track('tool_search',{search_term:q.slice(0,80),results_count:r.length});wire($('#tl'))};
 }
 function cat(c){$('#main').innerHTML=`<h1>${NAVL[c[0]]}</h1>`+cards(c[3]);wire($('#main'))}
 
 function toolPage(t){
  const acc=t.acc||'';let files=[];
+ track('tool_open',{tool_name:t.id,tool_label:t.n,tool_category:t.id.startsWith('st-')?'photo_studio':(['compress','imgcompress'].includes(t.id)?'compression':(['imgconv','img2pdf','pdf2img'].includes(t.id)?'conversion':'pdf'))});
  $('#main').innerHTML=`<a class="back" id="bk">← All tools</a><h1>${t.n}</h1><div class="mu">${t.d}</div><div id="ui"></div>`;
  $('#bk').onclick=()=>history.back();
  if(t.custom==='organize')return organize($('#ui'));
@@ -251,16 +266,17 @@ function toolPage(t){
  const draw=()=>{$('#fl').innerHTML=files.map((f,i)=>`<div class="row"><span class="n">${esc(f.name)}</span><span class="mu">${fmt(f.size)}</span>${t.order?`<button class="sm" data-u="${i}">↑</button><button class="sm" data-d="${i}">↓</button>`:''}<button class="sm" data-x="${i}">✕</button></div>`).join('');
   $('#go').disabled=!files.length;$('#fl').onclick=e=>{const b=e.target.closest('button');if(!b)return;const D=b.dataset;
    if(D.x!=null)files.splice(+D.x,1);if(D.u!=null&&+D.u>0)[files[D.u-1],files[D.u]]=[files[D.u],files[D.u-1]];if(D.d!=null&&+D.d<files.length-1)[files[+D.d+1],files[+D.d]]=[files[+D.d],files[+D.d+1]];draw()}};
- const add=l=>{const a=[...l].filter(ok);if(!a.length)return toast('Unsupported file type');files=t.multi?files.concat(a):[a[0]];draw()};
+ const add=l=>{const a=[...l].filter(ok);if(!a.length)return toast('Unsupported file type');files=t.multi?files.concat(a):[a[0]];track('file_selected',{tool_name:t.id,...fileMeta(a)});draw()};
  inp.onchange=()=>{add(inp.files);inp.value=''};$('#pick').onclick=()=>inp.click();
  const dz=$('#dz');dz.ondragover=e=>{e.preventDefault();dz.classList.add('over')};dz.ondragleave=()=>dz.classList.remove('over');dz.ondrop=e=>{e.preventDefault();dz.classList.remove('over');add(e.dataTransfer.files)};
  if(pending.length){const a=pending.filter(ok);pending=[];if(a.length){files=t.multi?a:[a[0]];draw()}}
- $('#go').onclick=async()=>{const b=$('#go');b.disabled=true;b.textContent='Working…';
-  try{results($('#res'),await t.run(files))}catch(e){console.error(e);toast('Failed: '+(e.message||e))}
+ $('#go').onclick=async()=>{const b=$('#go'),started=Date.now(),meta=fileMeta(files);b.disabled=true;b.textContent='Working…';
+  track('tool_started',{tool_name:t.id,tool_label:t.n,...meta});
+  try{const output=await t.run(files);results($('#res'),output);track('tool_completed',{tool_name:t.id,tool_label:t.n,...meta,output_file_count:output.length,output_bytes:output.reduce((n,o)=>n+(o.blob?.size||0),0),duration_ms:Date.now()-started})}catch(e){console.error(e);track('tool_error',{tool_name:t.id,error_message:String(e?.message||e).slice(0,120),duration_ms:Date.now()-started});toast('Failed: '+(e.message||e))}
   b.disabled=false;b.textContent=t.n};
 }
 function results(el,out){el.innerHTML='<h2>Done</h2>'+out.map((o,i)=>`<div class="row"><span class="n">${esc(o.name)}</span><span class="mu">${esc(o.note||fmt(o.blob.size))}</span><button class="btn" data-s="${i}">Save</button>${navigator.canShare?`<button class="btn ghost" data-sh="${i}">Share</button>`:''}</div>`).join('')+(out.length>1?'<button class="btn ghost" id="all" style="margin-top:10px">Save all (ZIP)</button>':'');
- el.onclick=async e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='all'){b.disabled=true;const z=new JSZip(),seen={};for(const o of out){const c=seen[o.name]||0;seen[o.name]=c+1;let n=o.name;if(c){const m=n.match(/^(.*?)(\.[^.]+)$/);n=m?m[1]+'-'+c+m[2]:n+'-'+c}z.file(n,o.blob)}await save('fileease-files.zip',await z.generateAsync({type:'blob'}));b.disabled=false}else if(b.dataset.s)save(out[b.dataset.s].name,out[b.dataset.s].blob);else if(b.dataset.sh)shareFile(out[b.dataset.sh].name,out[b.dataset.sh].blob)}}
+ el.onclick=async e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='all'){track('file_download',{tool_name:location.hash.slice(1),download_type:'zip',output_file_count:out.length});b.disabled=true;const z=new JSZip(),seen={};for(const o of out){const c=seen[o.name]||0;seen[o.name]=c+1;let n=o.name;if(c){const m=n.match(/^(.*?)(\.[^.]+)$/);n=m?m[1]+'-'+c+m[2]:n+'-'+c}z.file(n,o.blob)}await save('fileease-files.zip',await z.generateAsync({type:'blob'}));b.disabled=false}else if(b.dataset.s){const o=out[b.dataset.s];track('file_download',{tool_name:location.hash.slice(1),output_format:o.name.split('.').pop(),output_bytes:o.blob.size});save(o.name,o.blob)}else if(b.dataset.sh){const o=out[b.dataset.sh];track('file_share',{tool_name:location.hash.slice(1),output_format:o.name.split('.').pop(),output_bytes:o.blob.size});shareFile(o.name,o.blob)}}}
 
 // ---------- organize ----------
 function organize(root){
@@ -278,7 +294,7 @@ function organize(root){
 }
 
 // ---------- photo studio ----------
-async function shareFile(n,b){try{const f=new File([b],n,{type:b.type});if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f],title:n});else{toast('Sharing is not available here, saving instead');save(n,b)}}catch(e){if(e.name!=='AbortError')save(n,b)}}
+async function shareFile(n,b){try{const f=new File([b],n,{type:b.type});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:n});track('native_share_completed',{output_format:n.split('.').pop(),output_bytes:b.size})}else{toast('Sharing is not available here, saving instead');save(n,b)}}catch(e){if(e.name!=='AbortError')save(n,b)}}
 const SF=['Sans|system-ui,"Segoe UI",Arial,sans-serif','Serif|Georgia,"Times New Roman",serif','Mono|ui-monospace,Menlo,Consolas,monospace','Script|"Brush Script MT","Segoe Script",cursive','Impact|Impact,"Arial Black",sans-serif'];
 const FILT={none:{},bw:{g:1,c:1.15},vintage:{sep:.55,c:.9,s:1.1,w:12,f:18},cinematic:{c:1.2,s:.85,b:.97,w:-10},warm:{w:20,s:1.1},cool:{w:-20,s:1.05},vivid:{s:1.5,c:1.1},fade:{f:40,c:.85,s:.9},dramatic:{c:1.45,s:.8,b:.95},sepia:{sep:1}};
 const FN={none:'Original',bw:'Black & white',vintage:'Vintage',cinematic:'Cinematic',warm:'Warm',cool:'Cool',vivid:'Vivid',fade:'Faded',dramatic:'Dramatic',sepia:'Sepia'};
@@ -420,6 +436,7 @@ const wireCopy=()=>{const b=$('#cp');if(b)b.onclick=async()=>{try{await navigato
 // ---------- router ----------
 function route(){const h=(location.hash||'#home').slice(1),t=tool(h),c=CATS.find(c=>c[0]===h&&c[3]);
  nav(h==='contact'?'contact':c?h:t?(t.id.startsWith('st-')||['passport','resize'].includes(t.id)?'c-studio':['compress','imgcompress'].includes(t.id)?'c-compress':'c-pdf'):'home');
+ track('tool_page_view',{page_name:h,tool_name:t?t.id:undefined,page_location:location.href});
  if(h==='contact')contactPage();else if(t)toolPage(t);else if(c)cat(c);else home();if(h!=='home'&&h!=='contact')$('#main').insertAdjacentHTML('beforeend',footer());wireCopy();window.scrollTo(0,0)}
 addEventListener('hashchange',route);route();
 </script></body></html>
