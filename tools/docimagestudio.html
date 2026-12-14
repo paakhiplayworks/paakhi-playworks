@@ -1,6 +1,8 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Free PDF, image and photo tools that run on your device. Your files are never uploaded.">
+<meta name="theme-color" content="#ffffff">
 <title>DocImageStudio by Paakhi Playworks</title>
 <!-- Google Analytics 4: replace this with the Web stream Measurement ID (format: G-XXXXXXXXXX). -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-WJXLE9R7YM"></script>
@@ -94,13 +96,17 @@ h2{font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:var(--pr);
 <main id="main"></main>
 </div>
 <div id="toast"></div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script>document.write('<script src="lib/pdf-lib.min.js"><\/script>')</script>
+<script>window.PDFLib||document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"><\/script>')</script>
+<script>document.write('<script src="lib/pdf.min.js"><\/script>')</script>
+<script>window.pdfjsLib||document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"><\/script>')</script>
+<script>document.write('<script src="lib/pdf.worker.min.js"><\/script>')</script>
+<script>window.pdfjsWorker||document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"><\/script>')</script>
+<script>document.write('<script src="lib/jszip.min.js"><\/script>')</script>
+<script>window.JSZip||document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"><\/script>')</script>
 <script>
 const $=s=>document.querySelector(s),PD=PDFLib;
-pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+pdfjsLib.GlobalWorkerOptions.workerSrc='lib/pdf.worker.min.js';
 const fmt=n=>n>1048576?(n/1048576).toFixed(2)+' MB':Math.max(1,Math.round(n/1024))+' KB';
 const track=(name,params={})=>{try{window.trackDix&&window.trackDix(name,{app_name:'DocImageStudio',...params})}catch(e){}};
 const fileMeta=fs=>({file_count:fs.length,file_types:[...new Set(fs.map(f=>(f.type||f.name.split('.').pop()||'unknown').toLowerCase()))].join(','),total_input_bytes:fs.reduce((n,f)=>n+f.size,0)});
