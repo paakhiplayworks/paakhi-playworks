@@ -1,0 +1,54 @@
+{
+  "pageSizes": [
+    "A4"
+  ],
+  "languages": [
+    "en",
+    "hi",
+    "pa",
+    "gu",
+    "mr",
+    "bn",
+    "ta",
+    "te",
+    "kn",
+    "ml"
+  ],
+  "active": true,
+  "photo": {
+    "shapes": [
+      "rect",
+      "circle",
+      "arch"
+    ]
+  },
+  "sectionOrder": [
+    "basic",
+    "family",
+    "edu",
+    "horo",
+    "life",
+    "pref",
+    "contact"
+  ],
+  "preview": "preview.svg",
+  "css": "template.css",
+  "id": "royal-emerald",
+  "name": "Royal",
+  "category": "Royal Premium",
+  "description": "Deep emerald with gold-toned rules. Family and horoscope first.",
+  "colors": {
+    "bg": "#ffffff",
+    "ink": "#14281f",
+    "ac": "#0f5a43",
+    "mut": "#5f6a55"
+  },
+  "fonts": {
+    "h": "'Cormorant Garamond','Noto Serif Devanagari',serif",
+    "b": "Inter,'Noto Sans Devanagari',sans-serif"
+  },
+  "layout": {
+    "header": "side"
+  },
+  "border": "double"
+}

@@ -1,0 +1,54 @@
+{
+  "pageSizes": [
+    "A4"
+  ],
+  "languages": [
+    "en",
+    "hi",
+    "pa",
+    "gu",
+    "mr",
+    "bn",
+    "ta",
+    "te",
+    "kn",
+    "ml"
+  ],
+  "active": true,
+  "photo": {
+    "shapes": [
+      "rect",
+      "circle",
+      "arch"
+    ]
+  },
+  "sectionOrder": [
+    "basic",
+    "edu",
+    "family",
+    "life",
+    "horo",
+    "pref",
+    "contact"
+  ],
+  "preview": "preview.svg",
+  "css": "template.css",
+  "id": "classic-maroon",
+  "name": "Classic",
+  "category": "",
+  "description": "Warm maroon headings with a double border. Photo on the right.",
+  "colors": {
+    "bg": "#ffffff",
+    "ink": "#2a1a1a",
+    "ac": "#6e1423",
+    "mut": "#7a5a50"
+  },
+  "fonts": {
+    "h": "'Cormorant Garamond','Noto Serif Devanagari',serif",
+    "b": "Lora,'Noto Serif Devanagari',serif"
+  },
+  "layout": {
+    "header": "side"
+  },
+  "border": "double"
+}

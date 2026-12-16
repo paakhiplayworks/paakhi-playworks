@@ -1,0 +1,54 @@
+{
+  "pageSizes": [
+    "A4"
+  ],
+  "languages": [
+    "en",
+    "hi",
+    "pa",
+    "gu",
+    "mr",
+    "bn",
+    "ta",
+    "te",
+    "kn",
+    "ml"
+  ],
+  "active": true,
+  "photo": {
+    "shapes": [
+      "rect",
+      "circle",
+      "arch"
+    ]
+  },
+  "sectionOrder": [
+    "basic",
+    "edu",
+    "family",
+    "life",
+    "horo",
+    "pref",
+    "contact"
+  ],
+  "preview": "preview.svg",
+  "css": "template.css",
+  "id": "floral-blush",
+  "name": "Elegant",
+  "category": "Elegant Floral",
+  "description": "Soft rose accents with dotted dividers.",
+  "colors": {
+    "bg": "#ffffff",
+    "ink": "#3a2230",
+    "ac": "#a8456b",
+    "mut": "#8a6a78"
+  },
+  "fonts": {
+    "h": "'Playfair Display','Noto Serif Devanagari',serif",
+    "b": "Lora,'Noto Serif Devanagari',serif"
+  },
+  "layout": {
+    "header": "top"
+  },
+  "border": "thin"
+}

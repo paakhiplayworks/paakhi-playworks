@@ -1,0 +1,31 @@
+{
+  "version": 2,
+  "description": "Layout catalogue: typography, section order and content arrangement only. Artwork and colours are independent.",
+  "templates": [
+    {
+      "id": "classic-maroon",
+      "path": "classic-maroon",
+      "active": true,
+      "label": "Classic"
+    },
+    {
+      "id": "modern-slate",
+      "path": "modern-slate",
+      "active": true,
+      "label": "Modern"
+    },
+    {
+      "id": "royal-emerald",
+      "path": "royal-emerald",
+      "active": true,
+      "label": "Royal"
+    },
+    {
+      "id": "floral-blush",
+      "path": "floral-blush",
+      "active": true,
+      "label": "Elegant"
+    }
+  ],
+  "backgrounds_catalog": "backgrounds/catalog.json"
+}

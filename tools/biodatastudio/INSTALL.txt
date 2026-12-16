@@ -1,0 +1,21 @@
+BIODATA STUDIO UPDATE
+
+Replace only these files on your website:
+- app.js
+- studio.html
+
+Keep bundle.js, templates/, backgrounds/, locales/, vendor/, analytics files and all other existing files unchanged.
+
+Background artwork selector:
+- Plain background
+- Templates (entries loaded from backgrounds/catalog.json)
+- Select your own (reveals upload control)
+- Custom colour (reveals background colour picker)
+
+Uploading a custom image automatically selects Select your own. The uploaded image remains saved in the editor state when switching to Plain, catalogue templates or Custom colour, so the user can compare modes without re-uploading. The image is used only when Select your own is selected.
+
+Border options:
+- Thin line
+- Double line
+- Thick 2 pt
+- None

@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "backgrounds": [
+    {
+      "id": "none",
+      "name": "No artwork",
+      "active": true,
+      "image": ""
+    },
+    {
+      "id": "floral-rose",
+      "name": "Floral Rose",
+      "active": true,
+      "path": "floral-rose",
+      "image": "background.png",
+      "preview": "preview.png"
+    },
+    {
+      "id": "marriage-rose",
+      "name": "Marriage Rose",
+      "active": true,
+      "path": "marriage-rose",
+      "image": "background.png",
+      "preview": "preview.png"
+    },
+    {
+      "id": "marriage-floral",
+      "name": "Marriage Floral",
+      "active": true,
+      "path": "marriage-floral",
+      "image": "background.png",
+      "preview": "preview.png"
+    }
+  ]
+}

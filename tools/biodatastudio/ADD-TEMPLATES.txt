@@ -1,0 +1,37 @@
+ADDING TEMPLATES WITHOUT EDITING APPLICATION CODE
+
+How loading works
+- bundle.js contains the built-in/default templates. These are loaded first and remain available if catalog.json cannot be fetched.
+- templates/catalog.json is then read.
+- Each active catalogue entry loads templates/<path>/config.json.
+- A valid catalogue template with an existing ID overrides that bundled template.
+- A valid new catalogue template is appended to the gallery.
+- A missing/invalid new template is skipped; it does not break the editor or remove built-in templates.
+- If the entire catalogue cannot be read, the editor continues with bundle.js templates.
+
+To add a template
+1. Create templates/my-new-design/
+2. Add config.json, preview.png, template.css, and optional background.jpg.
+3. Add one entry to templates/catalog.json:
+   { "id": "my-new-design", "path": "my-new-design", "active": true }
+4. Do not edit app.js or bundle.js.
+
+Important config rules
+- config.json id must match the catalogue id.
+- Include colors, fonts, layout, preview, css, sectionOrder and the other fields used by your design.
+- CSS/background URLs should be relative to the template folder. For example:
+  background-image: url("./background.jpg");
+- Set active:false in catalog.json to hide a catalogue-only template.
+- Do not remove the built-in entries from bundle.js unless you intentionally want to remove the offline fallback.
+
+Fallback behaviour
+- catalog.json fails: bundled templates appear.
+- One template config fails: that template is skipped; other templates and defaults appear.
+- One preview image fails: the gallery card remains, but the broken thumbnail is hidden.
+- One stylesheet fails: other templates continue to work; the failed template may use base styling.
+
+Deployment
+- Upload app.js and bundle.js from this package.
+- Merge templates/ into the existing templates folder.
+- Keep the existing homepage, analytics, locale, and other application files.
+- Test through HTTP/HTTPS hosting (not file://), then hard refresh.

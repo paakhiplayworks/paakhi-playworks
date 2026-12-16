@@ -1,0 +1,54 @@
+{
+  "pageSizes": [
+    "A4"
+  ],
+  "languages": [
+    "en",
+    "hi",
+    "pa",
+    "gu",
+    "mr",
+    "bn",
+    "ta",
+    "te",
+    "kn",
+    "ml"
+  ],
+  "active": true,
+  "photo": {
+    "shapes": [
+      "rect",
+      "circle",
+      "arch"
+    ]
+  },
+  "sectionOrder": [
+    "basic",
+    "edu",
+    "family",
+    "life",
+    "horo",
+    "pref",
+    "contact"
+  ],
+  "preview": "preview.svg",
+  "css": "template.css",
+  "id": "modern-slate",
+  "name": "Modern",
+  "category": "Modern",
+  "description": "Clean slate-grey layout, centred photo above the name.",
+  "colors": {
+    "bg": "#ffffff",
+    "ink": "#2b2b2b",
+    "ac": "#3d4450",
+    "mut": "#777777"
+  },
+  "fonts": {
+    "h": "'Playfair Display','Noto Serif Devanagari',serif",
+    "b": "Inter,'Noto Sans Devanagari',sans-serif"
+  },
+  "layout": {
+    "header": "top"
+  },
+  "border": "thin"
+}
