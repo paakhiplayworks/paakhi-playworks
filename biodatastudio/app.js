@@ -46,7 +46,7 @@ const S=[
 ];
 /* ---------- State ---------- */
 const KEY='biodata-studio-v1';
-let D={},C={tpl:'',ui:'en',tr:false,trx:{},pal:'',shape:'rect',bord:'',lang:'en',off:{horo:true,pref:true},photo:'',background:'plain',customBackgroundImage:'',customColors:{bg:'',ink:'',ac:'',mut:''},borderColor:'#6e1423'};
+let D={},C={tpl:'',ui:'en',tr:false,trx:{},pal:'',shape:'rect',bord:'',lang:'en',heading:'marriage',headingLang:'bio',off:{horo:true,pref:true},photo:'',background:'plain',customBackgroundImage:'',customColors:{bg:'',ink:'',ac:'',mut:''},borderColor:'#6e1423'};
 try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s){D=s.D||D;C=Object.assign(C,s.C);if(!C.background)C.background='plain';if(!C.customColors)C.customColors={bg:'',ink:'',ac:'',mut:''};}}catch(e){}
 const $=id=>document.getElementById(id);
 const tk=(n,p)=>{try{window.track&&track(n,p)}catch(e){}};
@@ -61,6 +61,48 @@ const U=(k,en)=>(LOC[C.ui]||{})[k]||en;
 function applyUI(){document.documentElement.lang=C.ui;
  document.querySelectorAll('[data-u]').forEach(e=>{const en=e.dataset.en=e.dataset.en||e.textContent;let t=C.ui==='en'?en:U(e.dataset.u,en);if(C.ui!=='en'&&e.dataset.opt&&t!==en)t+=' '+U('ui.opt','(optional)');e.textContent=t})}
 function T(key,en){const p=(LOC[C.lang]||{})[key];if(C.lang==='en'||!p)return en;return C.bi?p+' / '+en:p}
+const HEADINGS=[
+ {id:'none',en:'No heading',hi:'कोई शीर्षक नहीं'},
+ {id:'marriage',en:'Marriage Bio Data',hi:'मैरिज बायोडाटा'},
+ {id:'vivah',en:'Profile for Marriage',hi:'विवाह हेतु परिचय'},
+ {id:'vaivahik',en:'Matrimonial Profile',hi:'वैवाहिक परिचय'},
+ {id:'var',en:'Groom Profile',hi:'वर परिचय'},
+ {id:'kanya',en:'Bride Profile',hi:'कन्या परिचय'},
+ {id:'om',en:'Om',hi:'॥ ॐ ॥',religious:true},
+ {id:'ganeshaya',en:'Shri Ganeshaya Namah',hi:'॥ श्री गणेशाय नमः ॥',religious:true},
+ {id:'jai-ganesh',en:'Jai Shri Ganesh',hi:'॥ जय श्री गणेश ॥',religious:true},
+ {id:'shri-ganesh',en:'Shri Ganesh',hi:'॥ श्री गणेश ॥',religious:true},
+ {id:'hari',en:'Shri Hari',hi:'॥ श्री हरिः ॥',religious:true},
+ {id:'radhe-krishna',en:'Shri Radhe Krishna',hi:'॥ श्री राधे कृष्ण ॥',religious:true},
+ {id:'jai-krishna',en:'Jai Shri Krishna',hi:'॥ जय श्री कृष्ण ॥',religious:true},
+ {id:'shivaya',en:'Om Namah Shivaya',hi:'॥ ॐ नमः शिवाय ॥',religious:true},
+ {id:'mata',en:'Jai Mata Di',hi:'॥ जय माता दी ॥',religious:true},
+ {id:'sitaram',en:'Shri Sitaram',hi:'॥ श्री सीताराम ॥',religious:true},
+ {id:'shubham',en:'Shubham Bhavatu',hi:'॥ शुभम् भवतु ॥',religious:true},
+ {id:'vishnu',en:'Mangalam Bhagwan Vishnuh',hi:'॥ मंगलम भगवान विष्णुः ॥',religious:true}
+];
+function headingLanguage(){return C.headingLang==='bio'?C.lang:C.headingLang||'bio'}
+// Explicit heading strings: these are fixed biodata labels, not user content.
+// Keep them manually authored so script conversion cannot produce incorrect words.
+const HEADING_LOCALES={
+ pa:['ਕੋਈ ਸਿਰਲੇਖ ਨਹੀਂ','ਵਿਆਹ ਬਾਇਓਡਾਟਾ','ਵਿਆਹ ਲਈ ਜਾਣ-ਪਛਾਣ','ਵਿਆਹੁਤਾ ਜਾਣ-ਪਛਾਣ','ਵਰ ਦਾ ਪਰਿਚਯ','ਕਨਿਆ ਦਾ ਪਰਿਚਯ','॥ ੴ ॥','॥ ਸ਼੍ਰੀ ਗਣੇਸ਼ਾਯ ਨਮਃ ॥','॥ ਜੈ ਸ਼੍ਰੀ ਗਣੇਸ਼ ॥','॥ ਸ਼੍ਰੀ ਗਣੇਸ਼ ॥','॥ ਸ਼੍ਰੀ ਹਰਿ ॥','॥ ਸ਼੍ਰੀ ਰਾਧੇ ਕ੍ਰਿਸ਼ਨ ॥','॥ ਜੈ ਸ਼੍ਰੀ ਕ੍ਰਿਸ਼ਨ ॥','॥ ਓਮ ਨਮਃ ਸ਼ਿਵਾਯ ॥','॥ ਜੈ ਮਾਤਾ ਦੀ ॥','॥ ਸ਼੍ਰੀ ਸੀਤਾਰਾਮ ॥','॥ ਸ਼ੁਭਮ ਭਵਤੁ ॥','॥ ਮੰਗਲਮ ਭਗਵਾਨ ਵਿਸ਼ਨੁਃ ॥','ਧਾਰਮਿਕ ਅਤੇ ਮੰਗਲਮਈ ਸਿਰਲੇਖ'],
+ gu:['કોઈ શીર્ષક નહીં','મેરેજ બાયોડેટા','લગ્ન માટે પરિચય','વૈવાહિક પરિચય','વર પરિચય','કન્યા પરિચય','॥ ૐ ॥','॥ શ્રી ગણેશાય નમઃ ॥','॥ જય શ્રી ગણેશ ॥','॥ શ્રી ગણેશ ॥','॥ શ્રી હરિઃ ॥','॥ શ્રી રાધે કૃષ્ણ ॥','॥ જય શ્રી કૃષ્ણ ॥','॥ ૐ નમઃ શિવાય ॥','॥ જય માતા દી ॥','॥ શ્રી સીતારામ ॥','॥ શુભમ્ ભવતુ ॥','॥ મંગલમ્ ભગવાન વિષ્ણુઃ ॥','ધાર્મિક અને મંગલમય શીર્ષકો'],
+ mr:['शीर्षक नाही','मॅरेज बायोडाटा','विवाहासाठी परिचय','वैवाहिक परिचय','वर परिचय','वधू परिचय','॥ ॐ ॥','॥ श्री गणेशाय नमः ॥','॥ जय श्री गणेश ॥','॥ श्री गणेश ॥','॥ श्री हरिः ॥','॥ श्री राधे कृष्ण ॥','॥ जय श्री कृष्ण ॥','॥ ॐ नमः शिवाय ॥','॥ जय माता दी ॥','॥ श्री सीताराम ॥','॥ शुभम् भवतु ॥','॥ मंगलम् भगवान विष्णुः ॥','धार्मिक व मंगलमय शीर्षके'],
+ bn:['কোনো শিরোনাম নয়','ম্যারেজ বায়োডাটা','বিবাহের জন্য পরিচয়','বৈবাহিক পরিচয়','বরের পরিচয়','কনের পরিচয়','॥ ওঁ ॥','॥ শ্রী গণেশায় নমঃ ॥','॥ জয় শ্রী গণেশ ॥','॥ শ্রী গণেশ ॥','॥ শ্রী হরিঃ ॥','॥ শ্রী রাধে কৃষ্ণ ॥','॥ জয় শ্রী কৃষ্ণ ॥','॥ ওঁ নমঃ শিবায় ॥','॥ জয় মাতা দি ॥','॥ শ্রী সীতারাম ॥','॥ শুভম্ ভবতু ॥','॥ মঙ্গলম্ ভগবান বিষ্ণুঃ ॥','ধর্মীয় ও মঙ্গলময় শিরোনাম'],
+ ta:['தலைப்பு இல்லை','திருமண பயோடேட்டா','திருமணத்திற்கான அறிமுகம்','திருமண அறிமுகம்','மணமகன் அறிமுகம்','மணமகள் அறிமுகம்','॥ ஓம் ॥','॥ ஸ்ரீ கணேஷாய நமஹ ॥','॥ ஜெய் ஸ்ரீ கணேஷ் ॥','॥ ஸ்ரீ கணேஷ் ॥','॥ ஸ்ரீ ஹரி ॥','॥ ஸ்ரீ ராதே கிருஷ்ணா ॥','॥ ஜெய் ஸ்ரீ கிருஷ்ணா ॥','॥ ஓம் நம சிவாய ॥','॥ ஜெய் மாதா தி ॥','॥ ஸ்ரீ சீதாராம் ॥','॥ சுபம் பவது ॥','॥ மங்களம் பகவான் விஷ்ணு ॥','ஆன்மிக மற்றும் மங்களகரமான தலைப்புகள்'],
+ te:['శీర్షిక లేదు','వివాహ బయోడేటా','వివాహ పరిచయం','వైవాహిక పరిచయం','వరుడి పరిచయం','వధువు పరిచయం','॥ ఓం ॥','॥ శ్రీ గణేశాయ నమః ॥','॥ జై శ్రీ గణేశ్ ॥','॥ శ్రీ గణేశ్ ॥','॥ శ్రీ హరిః ॥','॥ శ్రీ రాధే కృష్ణ ॥','॥ జై శ్రీ కృష్ణ ॥','॥ ఓం నమః శివాయ ॥','॥ జై మాతా దీ ॥','॥ శ్రీ సీతారామ్ ॥','॥ శుభం భవతు ॥','॥ మంగళం భగవాన్ విష్ణుః ॥','ఆధ్యాత్మిక మరియు శుభ శీర్షికలు'],
+ kn:['ಶೀರ್ಷಿಕೆ ಇಲ್ಲ','ವಿವಾಹ ಬಯೋಡೇಟಾ','ವಿವಾಹಕ್ಕಾಗಿ ಪರಿಚಯ','ವೈವಾಹಿಕ ಪರಿಚಯ','ವರನ ಪರಿಚಯ','ವಧುವಿನ ಪರಿಚಯ','॥ ಓಂ ॥','॥ ಶ್ರೀ ಗಣೇಶಾಯ ನಮಃ ॥','॥ ಜಯ ಶ್ರೀ ಗಣೇಶ ॥','॥ ಶ್ರೀ ಗಣೇಶ ॥','॥ ಶ್ರೀ ಹರಿಃ ॥','॥ ಶ್ರೀ ರಾಧೆ ಕೃಷ್ಣ ॥','॥ ಜಯ ಶ್ರೀ ಕೃಷ್ಣ ॥','॥ ಓಂ ನಮಃ ಶಿವಾಯ ॥','॥ ಜಯ ಮಾತಾ ದೀ ॥','॥ ಶ್ರೀ ಸೀತಾರಾಮ್ ॥','॥ ಶುಭಂ ಭವತು ॥','॥ ಮಂಗಳಂ ಭಗವಾನ್ ವಿಷ್ಣುಃ ॥','ಧಾರ್ಮಿಕ ಮತ್ತು ಮಂಗಳಕರ ಶೀರ್ಷಿಕೆಗಳು'],
+ ml:['തലക്കെട്ടില്ല','വിവാഹ ബയോഡാറ്റ','വിവാഹത്തിനായുള്ള പരിചയം','വൈവാഹിക പരിചയം','വരന്റെ പരിചയം','വധുവിന്റെ പരിചയം','॥ ഓം ॥','॥ ശ്രീ ഗണേശായ നമഃ ॥','॥ ജയ് ശ്രീ ഗണേശ് ॥','॥ ശ്രീ ഗണേശ് ॥','॥ ശ്രീ ഹരിഃ ॥','॥ ശ്രീ രാധേ കൃഷ്ണ ॥','॥ ജയ് ശ്രീ കൃഷ്ണ ॥','॥ ഓം നമഃ ശിവായ ॥','॥ ജയ് മാതാ ദി ॥','॥ ശ്രീ സീതാറാം ॥','॥ ശുഭം ഭവതു ॥','॥ മംഗളം ഭഗവാൻ വിഷ്ണുഃ ॥','ആത്മീയവും മംഗളകരവുമായ തലക്കെട്ടുകൾ']
+};
+function headingText(item){const l=headingLanguage();if(l==='en')return item.en;if(l==='hi')return item.hi;const a=HEADING_LOCALES[l];return a?a[HEADINGS.indexOf(item)]||item.en:item.en}
+function headingGroupLabel(){const l=headingLanguage(),a=HEADING_LOCALES[l];return l==='en'?'Religious & auspicious headings':l==='hi'?'धार्मिक एवं मंगलमय शीर्षक':a?a[18]:'Religious & auspicious headings'}
+function drawHeadingOptions(){
+ const sel=$('headingChoice');if(!sel)return;
+ sel.innerHTML=HEADINGS.filter(x=>!x.religious).map(x=>`<option value="${x.id}">${esc(headingText(x))}</option>`).join('')+
+  `<optgroup label="${esc(headingGroupLabel())}">`+
+  HEADINGS.filter(x=>x.religious).map(x=>`<option value="${x.id}">${esc(headingText(x))}</option>`).join('')+'</optgroup>';
+ sel.value=C.heading||'marriage';
+}
 /* ---------- Build controls ---------- */
 $('pal').innerHTML=Object.entries(PAL).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join('')+'<option value="custom">Custom</option>';
 function syncColourControls(){
@@ -78,7 +120,7 @@ $('form').innerHTML=S.map(s=>`<details ${s.id==='basic'?'open':''}><summary><spa
   :ty==='area'?`<textarea id="${id}" rows="3" data-k="${k}"></textarea>`:`<input id="${id}" type="${ty}" data-k="${k}"${k==='mobile'?' placeholder="9876543210"':k==='height'?' placeholder="5.8 / 172 cm"':''}>`;
  return `<div class="fld${w}"><label for="${id}" data-u="${k}"${en.includes('(optional)')?' data-opt="1"':''}>${en}</label>${c}<div class="err" id="e_${k}"></div></div>`}).join('')}</div></details>`).join('');
 function sync(){
- if(TPL.length)gallery();$('pal').value=C.pal;drawBackgrounds();$('background').value=C.background||'plain';$('backgroundColor').value=(C.customColors&&C.customColors.bg)||'#ffffff';$('customInk').value=(C.customColors&&C.customColors.ink)||'#2b2b2b';$('customAccent').value=(C.customColors&&C.customColors.ac)||'#3d4450';$('customMuted').value=(C.customColors&&C.customColors.mut)||'#777777';$('shape').value=C.shape;$('bord').value=C.bord||'thin';$('borderColor').value=C.borderColor||'#6e1423';syncColourControls();$('lang').value=C.lang;$('ui').value=C.ui;drawMP();$('tr').checked=!!C.tr;drawTR();$('bi').checked=!!C.bi;
+ if(TPL.length)gallery();$('pal').value=C.pal;drawBackgrounds();$('background').value=C.background||'plain';$('backgroundColor').value=(C.customColors&&C.customColors.bg)||'#ffffff';$('customInk').value=(C.customColors&&C.customColors.ink)||'#2b2b2b';$('customAccent').value=(C.customColors&&C.customColors.ac)||'#3d4450';$('customMuted').value=(C.customColors&&C.customColors.mut)||'#777777';$('shape').value=C.shape;$('bord').value=C.bord||'thin';$('borderColor').value=C.borderColor||'#6e1423';syncColourControls();$('lang').value=C.lang;$('ui').value=C.ui;$('headingLang').value=C.headingLang||'bio';drawHeadingOptions();$('headingChoice').value=C.heading||'marriage';drawMP();$('tr').checked=!!C.tr;drawTR();$('bi').checked=!!C.bi;
  document.querySelectorAll('[data-k]').forEach(e=>e.value=D[e.dataset.k]||'');
  document.querySelectorAll('[data-sec]').forEach(e=>e.checked=!C.off[e.dataset.sec]);
 }
@@ -100,6 +142,14 @@ function render(){
  // Apply all colour variables after resetting inline styles. This keeps custom
  // colours active regardless of the selected background artwork or template.
  sh.style.cssText=`--bg2:${col.bg};--ink2:${col.ink};--ac:${col.ac};--mut2:${col.mut};--hf:${stk(t.fonts.h)};--bf:${stk(t.fonts.b)};--border-color:${C.borderColor||'#6e1423'};font-family:${stk(t.fonts.b)};color:${col.ink};background-color:${col.bg}`;
+ // Re-assert palette values at the element level so a late-loading template
+ // stylesheet cannot temporarily override the selected text colours.
+ sh.style.setProperty('--bg2',col.bg,'important');
+ sh.style.setProperty('--ink2',col.ink,'important');
+ sh.style.setProperty('--ac',col.ac,'important');
+ sh.style.setProperty('--mut2',col.mut,'important');
+ sh.style.setProperty('color',col.ink,'important');
+ sh.style.setProperty('background-color',col.bg,'important');
  const selectedBackground=C.background==='custom-color'?null:BACKGROUNDS.find(x=>x.id===C.background);
  const selectedBackgroundUrl=selectedBackground&&selectedBackground.path
   ?new URL(selectedBackground.path,selectedBackground._assetBase||new URL('backgrounds/'+(selectedBackground.folder||selectedBackground.id)+'/',APP_SCRIPT_URL)).href:'';
@@ -113,7 +163,8 @@ function render(){
  }
  const photo=C.photo?`<img class="ph ${C.shape}" src="${C.photo}" alt="">`:'';
  const sub=[age(E.dob)!==''?N(age(E.dob))+' '+T('years','years'):'',height(E.height),xl('city',E.city)].filter(Boolean).join('  |  ');
- let h=`<div class="hd ${t.layout.header==='top'?'top':''}">${t.layout.header==='top'?photo:''}<div><div style="font-size:13px;color:var(--mut2)">${T('title','Marriage Biodata')}</div><h1>${esc(xl('name',E.name)||T('yourName','Your name'))}</h1><div class="sub">${esc(sub)}</div></div>${t.layout.header==='top'?'':photo}</div>`;
+ const selectedHeading=HEADINGS.find(x=>x.id===(C.heading||'marriage'));const headingMarkup=selectedHeading&&selectedHeading.id!=='none'?`<div class="biodata-opening-heading">${esc(headingText(selectedHeading))}</div>`:'';
+ let h=`<div class="hd ${t.layout.header==='top'?'top':''}">${t.layout.header==='top'?photo:''}<div>${headingMarkup}<h1>${esc(xl('name',E.name)||T('yourName','Your name'))}</h1><div class="sub">${esc(sub)}</div></div>${t.layout.header==='top'?'':photo}</div>`;
  ordered(t).forEach(s=>{
   if(C.off[s.id])return;
   const rows=[];
@@ -129,13 +180,17 @@ function render(){
  layout();if(C.tr)mtQueue();
 }
 const SAMPLE={name:'Aarav Sharma',gender:'Male',dob:'1997-08-15',height:'5.8',marital:'Never married',religion:'Hindu',city:'Mumbai',qual:'B.Tech',prof:'Software Engineer',father:'Rajesh Sharma',fatherOcc:'Businessman',mother:'Sunita Sharma',food:'Vegetarian',hobbies:'Reading, travel, cricket',mobile:'9876543210'};
-const PH=1123,PM=44;
+const PH=1123,PM=120;
 function paginate(){const sh=$('sheet');sh.querySelectorAll('.bgpg').forEach(e=>e.remove());sh.style.isolation='';sh.querySelectorAll('.pgl').forEach(e=>e.remove());sh.style.height='';
- sh.querySelectorAll('[data-pg]').forEach(e=>{e.style.paddingTop='';e.removeAttribute('data-pg')});
+ // Clear only the spacing adjustments made by the previous pagination pass.
+ // Use margins rather than padding on headings: some templates draw a left
+ // accent border on h2, and padding would stretch that decorative bar across
+ // the newly-created page gap.
+ sh.querySelectorAll('[data-pg]').forEach(e=>{e.style.marginTop='';e.removeAttribute('data-pg')});
  const B=[];[...sh.children].forEach(c=>{if(c.classList.contains('sec')){const h=c.querySelector('h2'),r=[...c.querySelectorAll('.r')];B.push(r.length?[h,r[0]]:[h]);r.slice(1).forEach(x=>B.push([x]))}else B.push([c])});
  B.forEach(b=>{const f=b[0],l=b[b.length-1],t=f.offsetTop,e=l.offsetTop+l.offsetHeight;if(e-t>PH-2*PM)return;
   const p=Math.floor(t/PH);let d=0;if(e>(p+1)*PH-PM)d=(p+1)*PH+PM-t;else if(p>0&&t<p*PH+PM)d=p*PH+PM-t;
-  if(d>0){f.style.paddingTop=(parseFloat(getComputedStyle(f).paddingTop)+d)+'px';f.setAttribute('data-pg',1)}});
+  if(d>0){const target=f.tagName==='H2'&&f.parentElement&&f.parentElement.classList.contains('sec')?f.parentElement:f;target.style.marginTop=(parseFloat(getComputedStyle(target).marginTop)||0)+d+'px';target.setAttribute('data-pg','1')}});
  const n=Math.max(1,Math.ceil(sh.offsetHeight/PH));sh.style.height=n*PH+'px';
  for(let k=1;k<n;k++){const g=document.createElement('div');g.className='pgl';g.setAttribute('data-html2canvas-ignore','');g.style.top=k*PH+'px';sh.appendChild(g)}}
 function layout(){paginate();fit()}
@@ -199,16 +254,15 @@ $('background').addEventListener('change',e=>{C.background=e.target.value;syncCo
  $('customBackgroundImage').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];if(!f)return;a4(f,data=>{C.customBackgroundImage=data;C.background='own-artwork';$('background').value=C.background;syncColourControls();render();persist();tk('customise',{control:'custom_background_artwork'})});e.target.value=''});
  $('clearCustomBackground').addEventListener('click',()=>{C.customBackgroundImage='';$('customBackgroundImage').value='';if(C.background==='own-artwork')C.background='plain';$('background').value=C.background;syncColourControls();render();persist()});
 
-$('lang').addEventListener('change',async e=>{C.lang=e.target.value;await loadLoc(C.lang);await loadLoc(C.ui);render();persist();tk('biodata_language',{lang:C.lang});drawTR()});
+$('headingLang').addEventListener('change',e=>{C.headingLang=e.target.value;drawHeadingOptions();render();persist()});
+$('headingChoice').addEventListener('change',e=>{C.heading=e.target.value;render();persist()});
+$('lang').addEventListener('change',async e=>{C.lang=e.target.value;await loadLoc(C.lang);await loadLoc(C.ui);if(C.headingLang==='bio'){drawHeadingOptions();}render();persist();tk('biodata_language',{lang:C.lang});drawTR()});
 $('ui').addEventListener('change',async e=>{C.ui=e.target.value;await loadLoc(C.ui);applyUI();persist();tk('ui_language',{lang:C.ui})});
 $('bi').addEventListener('change',e=>{C.bi=e.target.checked;render();persist();tk('bilingual',{on:C.bi})});
 $('photo').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const m=1800,k=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);C.photo=c.toDataURL('image/jpeg',.95);render();persist();tk('photo_added')};im.src=r.result};r.readAsDataURL(f)});
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.body.dataset.v=b.dataset.t;document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));setTimeout(fit,0)});
 $('reset').onclick=()=>{if(confirm(U('ui.confirmNew','Clear everything and start a new biodata?'))){tk('new_biodata');D={};C.photo='';C.more=[];C.off={horo:true,pref:true};sync();render();persist()}};
 $('save').onclick=()=>{tk('save_local');try{localStorage.setItem(KEY,JSON.stringify({D,C}));note(U('ui.nSaved','Saved on this device.'))}catch(e){note(U('ui.nFail','Something went wrong. Please try again.'))}};
-$('bk').onclick=()=>tk('backup_json')||dl(new Blob([JSON.stringify({D,C})],{type:'application/json'}),'biodata-backup.json');
-$('rs').onclick=()=>$('rf').click();
-$('rf').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{const s=JSON.parse(t);D=s.D||{};C=Object.assign(C,s.C);sync();render();persist();note(U('ui.nDone','Done.'))}catch(x){note(U('ui.nFail','Something went wrong. Please try again.'))}})};
 /* ---------- Export ---------- */
 function note(m){$('note').textContent=m}
 function dl(b,n){const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
@@ -226,7 +280,7 @@ async function bgDataUrl(bg){
  }
  return emb||loadBgScript(bg,base)
 }
-function flowLayout(sh){sh.querySelectorAll('.pgl,.bgpg').forEach(e=>e.remove());sh.querySelectorAll('[data-pg]').forEach(e=>{e.style.paddingTop='';e.removeAttribute('data-pg')});sh.style.isolation='';sh.style.height='';sh.style.height=Math.max(1,Math.ceil(sh.offsetHeight/PH))*PH+'px'}
+function flowLayout(sh){sh.querySelectorAll('.pgl,.bgpg').forEach(e=>e.remove());sh.querySelectorAll('[data-pg]').forEach(e=>{e.style.marginTop='';e.removeAttribute('data-pg')});sh.style.isolation='';sh.style.height='';sh.style.height=Math.max(1,Math.ceil(sh.offsetHeight/PH))*PH+'px'}
 function placeArtwork(sh,data){
  sh.style.backgroundImage='none';sh.style.isolation='isolate';
  const n=Math.max(1,Math.ceil(sh.offsetHeight/PH));

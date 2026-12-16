@@ -52,9 +52,6 @@ section{padding:64px 0}.t{text-align:center;margin-bottom:34px}.t h2{font-size:c
 .feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
 .card{border:1px solid var(--line);border-radius:14px;padding:22px;background:#fff}
 .card h3{font-size:22px;margin-bottom:6px}.card p{margin:0;color:var(--mut);font-size:15px}
-.filters{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:22px}
-.filters button{font:inherit;cursor:pointer;border:1px solid var(--line);background:#fff;border-radius:99px;padding:8px 16px;min-height:40px}
-.filters button[aria-pressed=true]{background:var(--mar);color:#fff;border-color:var(--mar)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:20px}
 .tc{display:block;text-decoration:none;border:1px solid var(--line);border-radius:12px;padding:10px;background:#fff;transition:box-shadow .2s}
 .tc:hover{box-shadow:0 10px 28px rgba(60,20,20,.12)}
@@ -98,8 +95,7 @@ footer a{margin:0 10px;text-decoration:none}
   <div class="card"><h3>Saved on your device</h3><p>Come back and edit later. Your details stay in your own browser.</p></div>
  </div></div></section>
 
-<section id="templates"><div class="wrap"><div class="t"><h2>Choose a biodata design</h2><p>Traditional, modern, royal and floral. Tap one to start.</p></div>
- <div class="filters" id="filters" role="group" aria-label="Template categories"></div>
+<section id="templates"><div class="wrap"><div class="t"><h2>Choose a biodata design</h2><p>Choose a design to start creating your biodata.</p></div>
  <div class="grid" id="grid"><p style="grid-column:1/-1;text-align:center;color:var(--mut)">Loading templates…</p></div></div></section>
 
 <section class="how" id="how"><div class="wrap"><div class="t"><h2>How it works</h2></div>
@@ -132,19 +128,19 @@ const sd={};addEventListener('scroll',()=>{const p=(scrollY+innerHeight)/documen
  try{
   let cat={templates:[]};
   try{cat=await (await fetch('templates/catalog.json',{cache:'no-cache'})).json()}catch(x){}
-  const T=window.BUNDLE?BUNDLE.templates.slice():(await Promise.all((cat.templates||[]).filter(e=>e.active!==false).map(async e=>{try{const c=await (await fetch('templates/'+e.path+'/config.json')).json();c._d='templates/'+e.path+'/';c.label=e.label||c.name||c.id;return c.active===false?null:c}catch(x){return null}}))).filter(Boolean);
-  // Layout labels come from the template catalogue, never from the colour palette.
-  const layoutLabels=new Map((cat.templates||[]).map(e=>[e.id,e.label]));
-  T.forEach(t=>{t.label=layoutLabels.get(t.id)||t.label||t.name||t.id});
-  if(!T.length)throw 0;
+  const catalogTemplates=(cat.templates||[]).filter(e=>e.active!==false);
+  const T=window.BUNDLE?BUNDLE.templates.slice():(await Promise.all(catalogTemplates.map(async e=>{try{const c=await (await fetch('templates/'+e.path+'/config.json')).json();c._d='templates/'+e.path+'/';return c.active===false?null:c}catch(x){return null}}))).filter(Boolean);
+  const byId=new Map(catalogTemplates.map(e=>[e.id,e]));
   const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-  const cats=['All',...new Set(T.map(t=>t.category))];let cur='All';
-  function draw(){
-   document.getElementById('filters').innerHTML=cats.map(c=>`<button aria-pressed="${c===cur}" data-c="${esc(c)}">${esc(c)}</button>`).join('');
-   g.innerHTML=T.filter(t=>cur==='All'||t.category===cur).map(t=>`<a class="tc" data-cta href="studio.html?tpl=${encodeURIComponent(t.id)}"><img src="${t._d||('templates/'+t.id+'/')}${t.preview}" alt="${esc(t.label)} biodata template" loading="lazy"><b>${esc(t.label)}</b><small>${esc(t.category)}</small></a>`).join('')}
-  document.getElementById('filters').addEventListener('click',e=>{const b=e.target.closest('button');if(b){cur=b.dataset.c;draw()}});
-  draw();
-  document.getElementById('heroImg').src=T[0]._d+T[0].preview;document.getElementById('heroShot').hidden=false;
+  T.forEach(t=>{
+   const entry=byId.get(t.id)||{};
+   t._catalogLabel=entry.label||entry.name||t.label||t.name||t.id.replace(/[-_]+/g,' ').replace(/\b\w/g,c=>c.toUpperCase());
+   t._d=t._d||t._dir||('templates/'+(entry.path||t.id)+'/');
+  });
+  if(!T.length)throw 0;
+  g.innerHTML=T.map(t=>`<a class="tc" data-cta href="studio.html?tpl=${encodeURIComponent(t.id)}"><img src="${t._d}${t.preview}" alt="${esc(t._catalogLabel)} biodata template" loading="lazy"><b>${esc(t._catalogLabel)}</b></a>`).join('');
+  document.getElementById('heroImg').src=T[0]._d+T[0].preview;
+  document.getElementById('heroShot').hidden=false;
  }catch(e){g.innerHTML='<p style="grid-column:1/-1;text-align:center"><a class="btn pri" href="studio.html">Open the biodata maker</a></p>'}
 })();
 </script>

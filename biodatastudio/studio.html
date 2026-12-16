@@ -74,6 +74,8 @@ main{display:grid;grid-template-columns:minmax(340px,480px) 1fr;gap:24px;padding
 .palette-control{
   grid-column:auto;
 }
+.heading-row{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fffaf4}
+.heading-row label{font-size:12px;color:var(--mut);display:block;margin-bottom:3px}
 
 .background-select-row{
   display:grid;
@@ -109,7 +111,7 @@ summary .sh input{width:auto}
 .fld.w{grid-column:1/-1}.err{color:#b3261e;font-size:12px}
 .prev{position:sticky;top:12px;align-self:start}
 #wrap{width:100%;overflow:hidden;border:1px solid var(--line);border-radius:6px;background:#fff}
-#sheet{width:794px;min-height:1123px;transform-origin:0 0;padding:44px;background:var(--bg2);color:var(--ink2);position:relative}
+#sheet{width:794px;min-height:1123px;transform-origin:0 0;padding:120px 120px 136px 120px;background:var(--bg2);color:var(--ink2);position:relative}
 .act{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 #note{margin-top:10px;font-size:13px;color:var(--mut)}
 .layout-heading{font:700 19px 'Cormorant Garamond',serif;color:var(--mar);margin:0 0 8px}.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px;margin-bottom:14px;align-items:start}
@@ -126,6 +128,7 @@ summary .sh input{width:auto}
 #sheet.b-thick1{outline:1pt solid var(--border-color,var(--ac));outline-offset:-22px}
 #sheet.b-thick2{outline:2pt solid var(--border-color,var(--ac));outline-offset:-22px}
 #sheet .hd{display:flex;gap:24px;align-items:center;justify-content:space-between;padding:14px 20px 10px}
+#sheet .biodata-opening-heading{font-size:15px;line-height:1.35;font-weight:600;color:var(--ac);margin:0 0 5px}
 #sheet .hd.top{flex-direction:column;text-align:center}
 #sheet h1{margin:0;font:700 40px/1.15 var(--hf);color:var(--ac)}
 #sheet .sub{color:var(--mut2);margin-top:4px}
@@ -133,7 +136,8 @@ summary .sh input{width:auto}
 #sheet .ph.circle{width:180px;height:180px;border-radius:50%}
 #sheet .ph.arch{border-radius:90px 90px 6px 6px}
 #sheet .ph.rect{border-radius:4px}
-#sheet .sec{padding:0 20px;margin-top:16px;break-inside:avoid}
+#sheet .sec{padding:0 20px;margin-top:16px;break-inside:avoid;border-left:0!important}
+#sheet .sec::before{content:none!important}
 #sheet h2{margin:0 0 6px;font:600 22px var(--hf);color:var(--ac);border-bottom:1px solid var(--ac);padding-bottom:3px}
 #sheet .r{display:grid;grid-template-columns:200px 1fr;gap:10px;padding:3px 0;font:400 15px/1.5 var(--bf)}
 #sheet .r b{font-weight:600;opacity:.8}
@@ -152,7 +156,7 @@ summary .sh input{width:auto}
 <body data-v="edit">
 <header class="top">
  <a class="logo" id="ttl" href="index.html" style="text-decoration:none">Biodata Studio</a>
- <div class="bar"><select id="ui" aria-label="Website language" style="width:auto"><option value="en">English</option><option value="hi">हिन्दी (Hindi)</option><option value="pa">ਪੰਜਾਬੀ (Punjabi)</option><option value="gu">ગુજરાતી (Gujarati)</option><option value="mr">मराठी (Marathi)</option><option value="bn">বাংলা (Bengali)</option><option value="ta">தமிழ் (Tamil)</option><option value="te">తెలుగు (Telugu)</option><option value="kn">ಕನ್ನಡ (Kannada)</option><option value="ml">മലയാളം (Malayalam)</option></select><button id="reset" data-u="ui.new">New biodata</button><button id="bk" data-u="ui.backup">Save backup (JSON)</button><button id="rs" data-u="ui.restore">Restore backup</button><input type="file" id="rf" accept=".json" hidden></div>
+ <div class="bar"><select id="ui" aria-label="Website language" style="width:auto"><option value="en">English</option><option value="hi">हिन्दी (Hindi)</option><option value="pa">ਪੰਜਾਬੀ (Punjabi)</option><option value="gu">ગુજરાતી (Gujarati)</option><option value="mr">मराठी (Marathi)</option><option value="bn">বাংলা (Bengali)</option><option value="ta">தமிழ் (Tamil)</option><option value="te">తెలుగు (Telugu)</option><option value="kn">ಕನ್ನಡ (Kannada)</option><option value="ml">മലയാളം (Malayalam)</option></select><button id="reset" data-u="ui.new">New biodata</button></div>
 </header>
 <div class="tabs"><button class="on" data-t="edit" data-u="ui.edit">Edit</button><button data-t="view" data-u="ui.preview">Preview</button></div>
 <main>
@@ -165,6 +169,10 @@ summary .sh input{width:auto}
     <label><input type="checkbox" id="bi"> <span data-u="ui.bi">Also show English</span></label>
     <label><input type="checkbox" id="tr"> <span data-u="ui.translate">Translate into selected language</span></label>
    </div>
+  </div>
+  <div class="heading-row">
+   <div><label for="headingLang">Heading language</label><select id="headingLang"><option value="bio">Biodata language</option><option value="en">English</option><option value="hi">Hindi</option></select></div>
+   <div><label for="headingChoice">Add heading</label><select id="headingChoice"><option value="marriage">Marriage Bio Data</option></select></div>
   </div>
   <div class="palette-control"><label for="pal" data-u="ui.pal">Recommended Colours</label><select id="pal"></select></div>
   <div id="customColourRow" class="custom-colour-row">
