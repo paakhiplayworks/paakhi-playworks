@@ -1,0 +1,13 @@
+# Paakhi Playworks - clean URLs for utilities
+# Place this file in public_html (website root).
+
+RewriteEngine On
+
+# Use one canonical URL format with a trailing slash.
+RewriteRule ^(biodatastudio|docimagestudio)$ /$1/ [R=301,L]
+
+# Bio Data Studio: public URL -> existing folder under /tools/
+RewriteRule ^biodatastudio/(.*)$ /tools/biodatastudio/$1 [END]
+
+# DocImageStudio: public URL -> existing folder under /tools/
+RewriteRule ^docimagestudio/(.*)$ /tools/docimagestudio/$1 [END]
