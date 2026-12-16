@@ -175,3 +175,19 @@
   .studio-game-grid .horizontal-game-card .game-info .card-desc{font-size:11px}
   .studio-game-grid .horizontal-game-card .live-badge{font-size:8px;padding:4px 6px}
 }
+
+
+/* ===== Utilities directory: DocImageStudio + Bio Data Studio ===== */
+.utilities-grid{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:stretch}
+.utility-card{display:flex;flex-direction:column;min-width:0;padding:clamp(22px,3vw,34px);border:1px solid #fff;border-radius:28px;background:#fff;box-shadow:0 16px 40px #26335c0c}
+.docimage-card{background:linear-gradient(145deg,#fff 0%,#f7f4ff 100%)}
+.biodata-card{background:linear-gradient(145deg,#fff 0%,#fff4f5 100%)}
+.utility-card-icon{width:58px;height:58px;display:grid;place-items:center;border-radius:18px;background:#f0eaff;font-size:29px;margin-bottom:16px}
+.biodata-card .utility-card-icon{background:#ffe9ef}
+.utility-card h3{font-size:clamp(28px,3vw,36px);letter-spacing:-1px;margin:7px 0 10px}
+.utility-card>p{font-size:15px;line-height:1.7;color:#505777;font-weight:650;margin:8px 0}
+.utility-card .utility-points{margin:12px 0 20px}
+.utility-card-bottom{margin-top:auto;padding-top:10px}
+.utility-card-bottom .play-button{width:max-content;max-width:100%}
+.utility-card .privacy-note{margin-bottom:0}
+@media(max-width:700px){.utilities-grid{grid-template-columns:1fr;gap:16px}.utility-card{padding:24px 20px;border-radius:22px}}

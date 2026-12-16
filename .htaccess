@@ -1,0 +1,10 @@
+# Paakhi Playworks clean URLs for browser-based utilities
+RewriteEngine On
+
+# Bio Data Studio
+RewriteRule ^biodatastudio/?$ /tools/biodatastudio/ [L]
+RewriteRule ^biodatastudio/(.*)$ /tools/biodatastudio/$1 [L]
+
+# DocImageStudio
+RewriteRule ^docimagestudio/?$ /tools/docimagestudio/ [L]
+RewriteRule ^docimagestudio/(.*)$ /tools/docimagestudio/$1 [L]
