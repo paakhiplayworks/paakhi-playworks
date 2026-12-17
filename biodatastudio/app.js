@@ -22,13 +22,22 @@ const S=[
  ['city','text','Current city','वर्तमान शहर'],['native','text','Native place','मूल निवास']]},
 {id:'edu',t:['Education & career','शिक्षा और व्यवसाय'],f:[
  ['qual','text','Highest qualification','उच्चतम शिक्षा'],['college','text','College / university','कॉलेज / विश्वविद्यालय'],
+ ['ugDegree','text','Undergraduate degree','स्नातक डिग्री'],['ugCollege','text','Undergraduate college','स्नातक कॉलेज'],
  ['prof','text','Profession / designation','व्यवसाय / पद'],['company','text','Company','कंपनी'],
  ['income','text','Annual income (optional)','वार्षिक आय']]},
 {id:'family',t:['Family details','पारिवारिक विवरण'],f:[
  ['father','text','Father\'s name','पिता का नाम'],['fatherOcc','text','Father\'s occupation','पिता का व्यवसाय'],
  ['mother','text','Mother\'s name','माता का नाम'],['motherOcc','text','Mother\'s occupation','माता का व्यवसाय'],
- ['bro','text','Brothers','भाई'],['sis','text','Sisters','बहन'],
+ ['bro','text','Brothers (number)','भाइयों की संख्या'],['sis','text','Sisters (number)','बहनों की संख्या'],
+ ['brother1','text','Brother 1','भाई 1'],['brother2','text','Brother 2','भाई 2'],
+ ['sister1','text','Sister 1','बहन 1'],['sister2','text','Sister 2','बहन 2'],
+ ['sisterInLawOcc','text','Sister-in-law occupation','भाभी का व्यवसाय'],['brotherInLawOcc','text','Brother-in-law occupation','जीजा का व्यवसाय'],
  ['ftype','sel','Family type','परिवार का प्रकार',[['Nuclear','एकल'],['Joint','संयुक्त']]],['fplace','text','Family location','परिवार का स्थान']]},
+{id:'within',t:['Within family details','परिवार के अन्य सदस्य'],f:[
+ ['grandfather','text','Grandfather','दादा / नाना'],['grandmother','text','Grandmother','दादी / नानी'],
+ ['maternalGrandfather','text','Maternal grandfather','नाना'],['maternalGrandmother','text','Maternal grandmother','नानी'],
+ ['paternalUncle','text','Paternal uncle','चाचा / ताऊ'],['paternalAunt','text','Paternal aunt','चाची / ताई'],
+ ['maternalUncle','text','Maternal uncle','मामा'],['maternalAunt','text','Maternal aunt','मामी']]},
 {id:'life',t:['Lifestyle & about','जीवनशैली और परिचय'],f:[
  ['food','sel','Food preference','खान-पान',[['Vegetarian','शाकाहारी'],['Non-vegetarian','मांसाहारी'],['Eggetarian','अंडाहारी']]],
  ['langs','text','Languages known','ज्ञात भाषाएँ'],['hobbies','text','Hobbies & interests','शौक'],
@@ -60,7 +69,18 @@ async function loadLoc(l){if(l==='en'||LOC[l])return;if(window.BUNDLE&&BUNDLE.lo
 const U=(k,en)=>(LOC[C.ui]||{})[k]||en;
 function applyUI(){document.documentElement.lang=C.ui;
  document.querySelectorAll('[data-u]').forEach(e=>{const en=e.dataset.en=e.dataset.en||e.textContent;let t=C.ui==='en'?en:U(e.dataset.u,en);if(C.ui!=='en'&&e.dataset.opt&&t!==en)t+=' '+U('ui.opt','(optional)');e.textContent=t})}
-function T(key,en){const p=(LOC[C.lang]||{})[key];if(C.lang==='en'||!p)return en;return C.bi?p+' / '+en:p}
+const EXTRA_LABELS={
+ hi:{'s.within':'परिवार के अन्य सदस्य',ugDegree:'स्नातक डिग्री',ugCollege:'स्नातक कॉलेज',brother1:'भाई 1',brother2:'भाई 2',sister1:'बहन 1',sister2:'बहन 2',sisterInLawOcc:'भाभी का व्यवसाय',brotherInLawOcc:'जीजा का व्यवसाय',grandfather:'दादा',grandmother:'दादी',maternalGrandfather:'नाना',maternalGrandmother:'नानी',paternalUncle:'चाचा / ताऊ',paternalAunt:'चाची / ताई',maternalUncle:'मामा',maternalAunt:'मामी'},
+ pa:{'s.within':'ਪਰਿਵਾਰ ਦੇ ਹੋਰ ਮੈਂਬਰ',ugDegree:'ਅੰਡਰਗ੍ਰੈਜੂਏਟ ਡਿਗਰੀ',ugCollege:'ਅੰਡਰਗ੍ਰੈਜੂਏਟ ਕਾਲਜ',brother1:'ਭਰਾ 1',brother2:'ਭਰਾ 2',sister1:'ਭੈਣ 1',sister2:'ਭੈਣ 2',sisterInLawOcc:'ਭਾਬੀ ਦਾ ਕਿੱਤਾ',brotherInLawOcc:'ਜੀਜਾ ਦਾ ਕਿੱਤਾ',grandfather:'ਦਾਦਾ',grandmother:'ਦਾਦੀ',maternalGrandfather:'ਨਾਨਾ',maternalGrandmother:'ਨਾਨੀ',paternalUncle:'ਚਾਚਾ / ਤਾਇਆ',paternalAunt:'ਚਾਚੀ / ਤਾਈ',maternalUncle:'ਮਾਮਾ',maternalAunt:'ਮਾਮੀ'},
+ gu:{'s.within':'પરિવારના અન્ય સભ્યો',ugDegree:'અંડરગ્રેજ્યુએટ ડિગ્રી',ugCollege:'અંડરગ્રેજ્યુએટ કોલેજ',brother1:'ભાઈ 1',brother2:'ભાઈ 2',sister1:'બહેન 1',sister2:'બહેન 2',sisterInLawOcc:'ભાભીનો વ્યવસાય',brotherInLawOcc:'જીજાજીનો વ્યવસાય',grandfather:'દાદા',grandmother:'દાદી',maternalGrandfather:'નાના',maternalGrandmother:'નાની',paternalUncle:'કાકા / મોટા કાકા',paternalAunt:'કાકી / મોટી કાકી',maternalUncle:'મામા',maternalAunt:'મામી'},
+ mr:{'s.within':'कुटुंबातील इतर सदस्य',ugDegree:'पदवी शिक्षण',ugCollege:'पदवी महाविद्यालय',brother1:'भाऊ 1',brother2:'भाऊ 2',sister1:'बहीण 1',sister2:'बहीण 2',sisterInLawOcc:'वहिनींचा व्यवसाय',brotherInLawOcc:'मेहुण्याचा व्यवसाय',grandfather:'आजोबा',grandmother:'आजी',maternalGrandfather:'आजोबा (आईकडील)',maternalGrandmother:'आजी (आईकडील)',paternalUncle:'काका',paternalAunt:'काकू',maternalUncle:'मामा',maternalAunt:'मामी'},
+ bn:{'s.within':'পরিবারের অন্যান্য সদস্য',ugDegree:'স্নাতক ডিগ্রি',ugCollege:'স্নাতক কলেজ',brother1:'ভাই ১',brother2:'ভাই ২',sister1:'বোন ১',sister2:'বোন ২',sisterInLawOcc:'বৌদির পেশা',brotherInLawOcc:'জামাইবাবুর পেশা',grandfather:'দাদু',grandmother:'দিদা',maternalGrandfather:'নানা',maternalGrandmother:'নানি',paternalUncle:'কাকা / জ্যাঠা',paternalAunt:'কাকি / জেঠি',maternalUncle:'মামা',maternalAunt:'মামি'},
+ ta:{'s.within':'குடும்பத்தின் மற்ற உறுப்பினர்கள்',ugDegree:'இளங்கலை பட்டம்',ugCollege:'இளங்கலை கல்லூரி',brother1:'சகோதரர் 1',brother2:'சகோதரர் 2',sister1:'சகோதரி 1',sister2:'சகோதரி 2',sisterInLawOcc:'மைத்துனியின் தொழில்',brotherInLawOcc:'மைத்துனரின் தொழில்',grandfather:'தாத்தா',grandmother:'பாட்டி',maternalGrandfather:'தாய்வழித் தாத்தா',maternalGrandmother:'தாய்வழிப் பாட்டி',paternalUncle:'தந்தைவழி மாமா',paternalAunt:'தந்தைவழி அத்தை',maternalUncle:'தாய்வழி மாமா',maternalAunt:'தாய்வழி அத்தை'},
+ te:{'s.within':'కుటుంబంలోని ఇతర సభ్యులు',ugDegree:'అండర్ గ్రాడ్యుయేట్ డిగ్రీ',ugCollege:'అండర్ గ్రాడ్యుయేట్ కళాశాల',brother1:'సోదరుడు 1',brother2:'సోదరుడు 2',sister1:'సోదరి 1',sister2:'సోదరి 2',sisterInLawOcc:'వదిన వృత్తి',brotherInLawOcc:'బావ వృత్తి',grandfather:'తాతయ్య',grandmother:'నానమ్మ',maternalGrandfather:'మాతామహుడు',maternalGrandmother:'మాతామహి',paternalUncle:'బాబాయి',paternalAunt:'పిన్ని',maternalUncle:'మామయ్య',maternalAunt:'అత్తయ్య'},
+ kn:{'s.within':'ಕುಟುಂಬದ ಇತರ ಸದಸ್ಯರು',ugDegree:'ಪದವಿ ಶಿಕ್ಷಣ',ugCollege:'ಪದವಿ ಕಾಲೇಜು',brother1:'ಸಹೋದರ 1',brother2:'ಸಹೋದರ 2',sister1:'ಸಹೋದರಿ 1',sister2:'ಸಹೋದರಿ 2',sisterInLawOcc:'ಅತ್ತಿಗೆಯ ಉದ್ಯೋಗ',brotherInLawOcc:'ಭಾವನ ಉದ್ಯೋಗ',grandfather:'ಅಜ್ಜ',grandmother:'ಅಜ್ಜಿ',maternalGrandfather:'ತಾತ',maternalGrandmother:'ಅಜ್ಜಿ (ತಾಯಿಯ ಕಡೆಯ)',paternalUncle:'ಚಿಕ್ಕಪ್ಪ / ದೊಡ್ಡಪ್ಪ',paternalAunt:'ಚಿಕ್ಕಮ್ಮ / ದೊಡ್ಡಮ್ಮ',maternalUncle:'ಮಾವ',maternalAunt:'ಅತ್ತೆ'},
+ ml:{'s.within':'കുടുംബത്തിലെ മറ്റ് അംഗങ്ങൾ',ugDegree:'ബിരുദം',ugCollege:'ബിരുദ കോളേജ്',brother1:'സഹോദരൻ 1',brother2:'സഹോദരൻ 2',sister1:'സഹോദരി 1',sister2:'സഹോദരി 2',sisterInLawOcc:'നാത്തൂന്റെ തൊഴിൽ',brotherInLawOcc:'അളിയന്റെ തൊഴിൽ',grandfather:'മുത്തച്ഛൻ',grandmother:'മുത്തശ്ശി',maternalGrandfather:'അമ്മൂപ്പൻ',maternalGrandmother:'അമ്മൂമ്മ',paternalUncle:'പിതൃസഹോദരൻ',paternalAunt:'പിതൃസഹോദരി',maternalUncle:'അമ്മാവൻ',maternalAunt:'അമ്മായി'}
+};
+function T(key,en){const p=(LOC[C.lang]||{})[key]||(EXTRA_LABELS[C.lang]||{})[key];if(C.lang==='en'||!p)return en;return C.bi?p+' / '+en:p}
 const HEADINGS=[
  {id:'none',en:'No heading',hi:'कोई शीर्षक नहीं'},
  {id:'marriage',en:'Marriage Bio Data',hi:'मैरिज बायोडाटा'},
@@ -336,7 +356,7 @@ $('wa').onclick=()=>busy(async()=>{
    1) bundle.js provides guaranteed built-in templates.
    2) catalog.json can add/override templates without rebuilding bundle.js.
    3) If catalog/config fetch fails, bundled defaults remain available. ---------- */
-const ordered=t=>{const o=t.sectionOrder||[];return o.map(id=>S.find(s=>s.id===id)).filter(Boolean).concat(S.filter(s=>!o.includes(s.id)))};
+const ordered=t=>{const o=(t.sectionOrder||[]).slice();if(!o.length)return S;if(!o.includes('within')){const i=o.indexOf('family');o.splice(i>=0?i+1:o.length,0,'within')}return o.map(id=>S.find(s=>s.id===id)).filter(Boolean).concat(S.filter(s=>!o.includes(s.id)))};
 function ensureCSS(t){
  if(document.getElementById('css-'+t.id))return;
  [[t.fontUrl,'f'],[t.css&&((t._dir||'')+t.css),'c']].forEach(([h,k])=>{
