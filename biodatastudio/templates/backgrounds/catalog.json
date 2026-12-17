@@ -24,6 +24,22 @@
       "preview": "preview.png"
     },
     {
+      "id": "ganesh-ornamental",
+      "name": "Ganesh Ornamental",
+      "active": true,
+      "path": "ganesh-ornamental",
+      "image": "background.png",
+      "preview": "preview.png"
+    },
+    {
+      "id": "ganesh-border",
+      "name": "Ganesh",
+      "active": true,
+      "path": "ganesh-border",
+      "image": "background.png",
+      "preview": "preview.png"
+    },
+    {
       "id": "marriage-floral",
       "name": "Marriage Floral",
       "active": true,
