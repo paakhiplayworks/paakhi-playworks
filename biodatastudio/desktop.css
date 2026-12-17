@@ -1,0 +1,30 @@
+/* Desktop guided workspace */
+@media(min-width:861px){
+ body{background:#faf8f6}
+ main{max-width:1600px;grid-template-columns:minmax(440px,560px) minmax(480px,1fr);gap:28px;padding:24px}
+ .panel.form{background:#fff;border:1px solid #eee6e2;border-radius:18px;padding:22px;box-shadow:0 8px 28px rgba(50,20,20,.04)}
+ .panel.prev{position:sticky;top:18px;background:#f5f1ee;border:1px solid #eee6e2;border-radius:18px;padding:18px;max-height:calc(100vh - 36px);overflow:auto}
+ #wrap{max-width:100%;margin:auto;background:#fff;box-shadow:0 5px 24px rgba(0,0,0,.08)}
+ .wizard-mobile-tabs{display:none}
+ .wizard-top{margin-bottom:20px}
+ .wizard-kicker{font-size:11px;letter-spacing:.16em;font-weight:700;color:#9a7b62;margin-bottom:10px}
+ .wizard-progress{height:5px;background:#f0e9e5;border-radius:10px;overflow:hidden}.wizard-progress span{display:block;height:100%;width:12.5%;background:#6e1423;transition:width .2s}
+ .wizard-step-count{font-size:11px;color:#887b75;margin:10px 0}
+ .wizard-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+ .wizard-steps button{min-height:38px;padding:7px 8px;font-size:11px;border:1px solid #e9dfda;background:#fff;color:#62534e;border-radius:8px;text-align:left}
+ .wizard-steps button.active{background:#6e1423;color:#fff;border-color:#6e1423}.wizard-steps button.complete{border-color:#cbb49d;color:#6e1423;background:#fbf7f2}
+ .wizard-pane h2{font:700 27px 'Cormorant Garamond',serif;color:#6e1423;margin:0 0 4px}.wizard-desc{font-size:13px;color:#7b706b;margin:0 0 18px}
+ .wizard-pane-content{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+ .wizard-pane-content #form,.wizard-pane-content .trbox,.wizard-control-wide{grid-column:1/-1}
+ .wizard-control{padding:12px;border:1px solid #eee6e2;border-radius:11px;background:#fff;min-width:0}
+ .wizard-control-wide{padding:12px;border:1px solid #eee6e2;border-radius:11px;background:#fff;min-width:0}
+ .wizard-control label,.wizard-control-wide>label{font-size:12px;font-weight:600;color:#685a55}
+ .wizard-bottom{display:flex;justify-content:space-between;gap:10px;margin-top:22px;padding-top:16px;border-top:1px solid #eee6e2}
+ .wizard-bottom button{min-width:120px}
+ .wizard-pane [hidden]{display:none!important}
+ .wizard-pane-content .gal{grid-template-columns:repeat(auto-fill,minmax(120px,1fr));margin:0}
+ .wizard-pane-content #form details{margin-bottom:10px}
+ .wizard-pane-content .ctl{display:contents}
+ .wizard-pane-content .language-row,.wizard-pane-content .heading-row{width:100%}
+ .wizard-pane-content .trbox{width:100%}
+}

@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Biodata Studio – Desktop</title>
+<meta name="claude:search" content="A free marriage biodata maker. Fill in personal, family, education and horoscope details, pick a template, see a live preview, then download a PDF or image or share it on WhatsApp. Works in English, Hindi or both. Similar to a shaadi biodata format generator.">
+<meta name="description" content="Create a marriage biodata for boy or girl in English or Hindi. Live preview, PDF and image download, WhatsApp sharing. No sign-up.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>
+/* Local-first loading. Tries our own copies (fonts/, vendor/) and falls back to the original CDN / Google Fonts if a local file is missing. */
+(function(){var H=document.head;
+function css(u,bad){var l=document.createElement('link');l.rel='stylesheet';l.href=u;if(bad)l.onerror=bad;H.appendChild(l)}
+function js(a,ok,bad,t){var s=document.createElement('script');s.src=a[0];function nx(){a.length>1?js(a.slice(1),ok,bad,t):bad()}s.onload=function(){t()?ok():nx()};s.onerror=nx;H.appendChild(s)}
+function lib(a,t){return new Promise(function(r,j){js(a,r,function(){j(new Error('Could not load '+a[0]))},t)})}
+css('fonts/fonts.css',function(){css("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Lora:wght@400;600&family=Inter:wght@400;500;600&family=Playfair+Display:wght@500;700&family=Noto+Serif+Devanagari:wght@400;600&family=Noto+Sans+Devanagari:wght@400;600&family=Noto+Sans+Gurmukhi:wght@400;600&family=Noto+Sans+Gujarati:wght@400;600&family=Noto+Sans+Bengali:wght@400;600&family=Noto+Sans+Tamil:wght@400;600&family=Noto+Sans+Telugu:wght@400;600&family=Noto+Sans+Kannada:wght@400;600&family=Noto+Sans+Malayalam:wght@400;600&display=swap")});
+window.libsReady=Promise.all([
+ lib(['vendor/html2canvas.min.js','https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js'],function(){return typeof window.html2canvas==='function'}),
+ lib(['vendor/jspdf.umd.min.js','https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js'],function(){return !!(window.jspdf&&window.jspdf.jsPDF)})]);
+window.libsReady.catch(function(){});})();
+</script>
+<style>
+:root{--bg:#ffffff;--card:#ffffff;--ink:#2a1a1a;--mut:#6b6b6b;--mar:#6e1423;--gold:#b08d3c;--line:#e5e5e5;color-scheme:light}
+*{box-sizing:border-box}html,body{margin:0}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 Inter,'Noto Sans Devanagari',sans-serif}
+header.top{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:14px 20px;border-bottom:1px solid var(--line)}
+.logo{font:700 24px 'Cormorant Garamond',serif;color:var(--mar)}
+.bar{display:flex;gap:8px;flex-wrap:wrap}
+select,input,textarea,button{font:inherit;color:inherit}
+select,input,textarea{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+button{cursor:pointer;border:1px solid var(--mar);background:transparent;color:var(--mar);border-radius:8px;padding:10px 16px;min-height:44px;font-weight:600}
+button.pri{background:var(--mar);color:#fff}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.tabs{display:none}
+main{display:grid;grid-template-columns:minmax(340px,480px) 1fr;gap:24px;padding:20px;max-width:1400px;margin:auto}
+.panel{min-width:0}
+.ctl{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+  margin-bottom:14px;
+}
+
+.language-row{
+  grid-column:1/-1;
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+  align-items:center;
+}
+
+.language-options{
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  gap:10px;
+  padding-top:20px;
+  padding-bottom:0;
+}
+
+.language-options label{
+  display:flex!important;
+  align-items:center;
+  gap:8px;
+  margin:0!important;
+  font-size:13px!important;
+}
+
+.language-options input{
+  width:auto!important;
+  margin:0;
+}
+
+.palette-control{
+  grid-column:auto;
+}
+.heading-row{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fffaf4}
+.heading-row label{font-size:12px;color:var(--mut);display:block;margin-bottom:3px}
+
+.background-select-row{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+}
+
+.custom-colour-row{
+  grid-column:1/-1;
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:10px;
+}
+
+.custom-colour-row[hidden]{
+  display:none!important;
+}
+
+.ctl label,.fld label{
+  font-size:12px;
+  color:var(--mut);
+  display:block;
+  margin-bottom:3px;
+}
+#borderColorControl[hidden],#clearCustomBackground[hidden],#backgroundColorControl[hidden],#customInkControl[hidden],#customAccentControl[hidden],#customMutedControl[hidden]{display:none!important}
+#customBackgroundImage{min-width:0}
+#clearCustomBackground{display:inline-flex;align-items:center;justify-content:center;margin-left:6px!important;vertical-align:middle}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:10px}
+summary{cursor:pointer;padding:13px 14px;font:700 19px 'Cormorant Garamond',serif;color:var(--mar);display:flex;justify-content:space-between;align-items:center;gap:10px}
+summary .sh{font:400 12px Inter,sans-serif;color:var(--mut);display:flex;gap:6px;align-items:center}
+summary .sh input{width:auto}
+.fgrid{padding:0 14px 14px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fld.w{grid-column:1/-1}.err{color:#b3261e;font-size:12px}
+.prev{position:sticky;top:12px;align-self:start}
+#wrap{width:100%;overflow:hidden;border:1px solid var(--line);border-radius:6px;background:#fff}
+#sheet{width:794px;min-height:1123px;transform-origin:0 0;padding:120px 120px 136px 120px;background:var(--bg2);color:var(--ink2);position:relative}
+.act{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+#note{margin-top:10px;font-size:13px;color:var(--mut)}
+.layout-heading{font:700 19px 'Cormorant Garamond',serif;color:var(--mar);margin:0 0 8px}.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px;margin-bottom:14px;align-items:start}
+.tc{display:flex;flex-direction:column;gap:2px;align-items:flex-start;align-self:start;height:auto;padding:6px;text-align:left;font-weight:500;color:var(--ink);border-color:var(--line);min-height:0}
+.tc img{width:100%;aspect-ratio:3/4;object-fit:cover;border:1px solid var(--line);border-radius:4px;background:#fff}
+.tc[aria-pressed=true]{border:2px solid var(--mar)}
+#sheet.ghost>*{opacity:.4}#sheet.ghost::after{content:'SAMPLE PREVIEW · start typing on the left to build yours';position:absolute;top:12px;left:50%;transform:translateX(-50%);font:600 12px Inter,sans-serif;color:#6e1423;background:#fff;border:1px solid #e5e5e5;border-radius:99px;padding:4px 14px;white-space:nowrap}
+#sheet .mph{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 20px 0}#sheet .mph img{width:100%;aspect-ratio:3/4;object-fit:cover;border:2px solid var(--ac);border-radius:4px}
+#sheet .pgl{position:absolute;left:0;right:0;height:0;border-top:2px dashed #cfcfcf;z-index:5;pointer-events:none}#sheet .pgl::after{content:'Page break';position:absolute;right:8px;top:-9px;font:11px Inter,sans-serif;color:#999;background:#fff;padding:0 6px}
+.trbox{margin:0 0 14px;padding:12px;border:1px solid var(--line);border-radius:12px}.trbox details{margin:10px 0 0}
+/* biodata sheet */
+#sheet.b-double{outline:3px double var(--border-color,var(--ac));outline-offset:-22px}
+#sheet.b-thin{outline:1px solid var(--border-color,var(--ac));outline-offset:-22px}
+#sheet.b-thick1{outline:1pt solid var(--border-color,var(--ac));outline-offset:-22px}
+#sheet.b-thick2{outline:2pt solid var(--border-color,var(--ac));outline-offset:-22px}
+#sheet .hd{display:flex;gap:24px;align-items:center;justify-content:space-between;padding:14px 20px 10px}
+#sheet .biodata-opening-heading{font-size:15px;line-height:1.35;font-weight:600;color:var(--ac);margin:0 0 5px}
+#sheet .hd.top{flex-direction:column;text-align:center}
+#sheet h1{margin:0;font:700 40px/1.15 var(--hf);color:var(--ac)}
+#sheet .sub{color:var(--mut2);margin-top:4px}
+#sheet .ph{width:170px;height:200px;object-fit:cover;border:3px solid var(--ac);background:#0001;flex:none}
+#sheet .ph.circle{width:180px;height:180px;border-radius:50%}
+#sheet .ph.arch{border-radius:90px 90px 6px 6px}
+#sheet .ph.rect{border-radius:4px}
+#sheet .sec{padding:0 20px;margin-top:16px;break-inside:avoid;border-left:0!important}
+#sheet .sec::before{content:none!important}
+#sheet h2{margin:0 0 6px;font:600 22px var(--hf);color:var(--ac);border-bottom:1px solid var(--ac);padding-bottom:3px}
+#sheet .r{display:grid;grid-template-columns:200px 1fr;gap:10px;padding:3px 0;font:400 15px/1.5 var(--bf)}
+#sheet .r b{font-weight:600;opacity:.8}
+#sheet .ft{text-align:center;margin-top:26px;color:var(--mut2);font-size:12px}
+@media(max-width:860px){
+ .custom-colour-row{grid-template-columns:1fr 1fr}
+ main{grid-template-columns:1fr;padding:12px}
+ .tabs{display:flex;gap:8px;padding:10px 12px;position:sticky;top:0;background:var(--bg);z-index:5}
+ .tabs button{flex:1}.tabs button.on{background:var(--mar);color:#fff}
+ body[data-v=edit] .prev,body[data-v=view] .form{display:none}
+ .prev{position:static}
+}
+@media(prefers-reduced-motion:no-preference){button{transition:background .15s}}
+</style>
+<link rel="stylesheet" href="desktop.css">
+<link rel="stylesheet" href="mobile.css">
+</head>
+<body data-v="edit">
+<header class="top">
+ <a class="logo" id="ttl" href="index.html" style="text-decoration:none">Biodata Studio</a>
+ <div class="bar"><select id="ui" aria-label="Website language" style="width:auto"><option value="en">English</option><option value="hi">हिन्दी (Hindi)</option><option value="pa">ਪੰਜਾਬੀ (Punjabi)</option><option value="gu">ગુજરાતી (Gujarati)</option><option value="mr">मराठी (Marathi)</option><option value="bn">বাংলা (Bengali)</option><option value="ta">தமிழ் (Tamil)</option><option value="te">తెలుగు (Telugu)</option><option value="kn">ಕನ್ನಡ (Kannada)</option><option value="ml">മലയാളം (Malayalam)</option></select><button id="reset" data-u="ui.new">New biodata</button></div>
+</header>
+<div class="tabs"><button class="on" data-t="edit" data-u="ui.edit">Edit</button><button data-t="view" data-u="ui.preview">Preview</button></div>
+<main>
+<section class="panel form">
+ <h2 class="layout-heading">Layout</h2><div class="gal" id="gal" role="group" aria-label="Templates"></div>
+ <div class="ctl">
+  <div class="language-row">
+   <div><label for="lang" data-u="ui.lang">Biodata language</label><select id="lang"><option value="en">English</option><option value="hi">हिन्दी (Hindi)</option><option value="pa">ਪੰਜਾਬੀ (Punjabi)</option><option value="gu">ગુજરાતી (Gujarati)</option><option value="mr">मराठी (Marathi)</option><option value="bn">বাংলা (Bengali)</option><option value="ta">தமிழ் (Tamil)</option><option value="te">తెలుగు (Telugu)</option><option value="kn">ಕನ್ನಡ (Kannada)</option><option value="ml">മലയാളം (Malayalam)</option></select></div>
+   <div class="language-options">
+    <label><input type="checkbox" id="bi"> <span data-u="ui.bi">Also show English</span></label>
+    <label><input type="checkbox" id="tr"> <span data-u="ui.translate">Translate into selected language</span></label>
+   </div>
+  </div>
+  <div class="heading-row">
+   <div><label for="headingLang">Heading language</label><select id="headingLang"><option value="bio">Biodata language</option><option value="en">English</option><option value="hi">Hindi</option></select></div>
+   <div><label for="headingChoice">Add heading</label><select id="headingChoice"><option value="marriage">Marriage Bio Data</option></select></div>
+  </div>
+  <div class="palette-control"><label for="pal" data-u="ui.pal">Recommended Colours</label><select id="pal"></select></div>
+  <div id="customColourRow" class="custom-colour-row">
+   <div id="customInkControl"><label for="customInk">Custom text colour</label><input type="color" id="customInk" value="#2b2b2b"></div>
+   <div id="customAccentControl"><label for="customAccent">Custom heading colour</label><input type="color" id="customAccent" value="#3d4450"></div>
+   <div id="customMutedControl"><label for="customMuted">Custom secondary colour</label><input type="color" id="customMuted" value="#777777"></div>
+  </div>
+  <div><label for="photo" data-u="ui.photo">Photograph</label><input type="file" id="photo" accept="image/*"></div>
+  <div><label for="shape" data-u="ui.shape">Photo shape</label><select id="shape"><option value="rect" data-u="ui.rect">Rectangle</option><option value="circle" data-u="ui.circle">Circle</option><option value="arch" data-u="ui.arch">Arch</option></select></div>
+  <div class="background-select-row" style="grid-column:1/-1">
+   <div><label for="background">Background artwork</label><select id="background"><option value="plain">Plain background</option></select></div>
+   <div id="customBackgroundUploadControl" hidden><label for="customBackgroundImage">Select your own background</label><input type="file" id="customBackgroundImage" accept="image/*"><button type="button" id="clearCustomBackground" aria-label="Remove selected custom artwork" title="Remove selected custom artwork" hidden style="margin-top:6px;width:34px;height:34px;min-height:34px;padding:0;border-radius:50%;font-size:22px;line-height:1">×</button></div>
+  </div>
+  <div id="backgroundColorControl" hidden><label for="backgroundColor">Background colour</label><input type="color" id="backgroundColor" value="#ffffff"></div>
+  <div><label for="bord" data-u="ui.border">Border</label><select id="bord"><option value="thin">Thin line</option><option value="double">Double line</option><option value="thick2">Thick 2 pt</option><option value="none">None</option></select></div>
+  <div id="borderColorControl"><label for="borderColor">Border colour</label><input type="color" id="borderColor" value="#6e1423"></div>
+  <div style="grid-column:1/-1"><label for="more" data-u="ui.more">More photos, shown at the end (up to 6)</label><input type="file" id="more" accept="image/*" multiple><div id="mp" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px"></div></div>
+ </div>
+ <div class="trbox">
+ <details id="trp" hidden><summary data-u="ui.trReview" style="font:600 15px Inter,sans-serif">Review translation</summary><p data-u="ui.trHint" style="font-size:12px;color:var(--mut);margin:0 14px">Names, places and common words are converted by sound. Please check and correct them here. Long text is translated only if your browser supports it; otherwise type it in this language.</p><div id="trl" style="display:grid;gap:8px;padding:10px 14px 14px"></div></details></div>
+ <div id="form"></div>
+</section>
+<section class="panel prev">
+ <div id="wrap"><div id="sheet"></div></div>
+ <div class="act">
+  <button class="pri" id="wa" data-u="ui.wa">Share on WhatsApp</button>
+  <button id="pdf" data-u="ui.pdf">Download PDF</button>
+  <button id="png" data-u="ui.png">Download image</button>
+  <button id="save" data-u="ui.save">Save on this device</button>
+ </div>
+ <div id="note" role="status"></div>
+</section>
+</main>
+<script src="bundle.js"></script><script src="analytics-config.js"></script><script src="analytics.js"></script>
+<script src="app.js"></script>
+<script src="wizard.js"></script>
+</body>
+</html>

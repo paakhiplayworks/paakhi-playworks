@@ -1,21 +1,40 @@
-BIODATA STUDIO UPDATE
+BIODATA STUDIO – GUIDED WIZARD UPDATE
 
-Replace only these files on your website:
-- app.js
-- studio.html
+WHAT CHANGED
+- Reorganises the existing editor into an 8-step guided workflow.
+- Keeps the original app.js form schema and all existing form fields.
+- Existing design controls are moved into wizard steps; their IDs and app.js event handlers are preserved.
+- Desktop: choices on the left and live A4 preview on the right.
+- Mobile: one step at a time, with a separate Options / Live preview switch and fixed Back / Continue controls.
+- One URL automatically adapts to the device. No separate backend or deployment is needed.
 
-Keep bundle.js, templates/, backgrounds/, locales/, vendor/, analytics files and all other existing files unchanged.
+FILES IN THIS PATCH
+- studio.html: main adaptive editor page
+- studio-desktop.html / studio-mobile.html: optional aliases using the same adaptive app
+- app.js: supplied current application logic, unchanged
+- bundle.js: supplied existing bundled templates/locales, unchanged
+- wizard.js: guided workflow/navigation
+- desktop.css / mobile.css: responsive presentation
+- backgrounds/catalog.json: valid JSON version of the supplied background catalogue
 
-Background artwork selector:
-- Plain background
-- Templates (entries loaded from backgrounds/catalog.json)
-- Select your own (reveals upload control)
-- Custom colour (reveals background colour picker)
+INSTALL
+1. Unzip this package.
+2. Open your existing GitHub repository folder and go to biodatastudio/.
+3. Back up the existing files first.
+4. Replace studio.html, app.js and bundle.js with the files in this patch.
+5. Add wizard.js, desktop.css and mobile.css in the same biodatastudio/ folder.
+6. Put backgrounds/catalog.json at biodatastudio/backgrounds/catalog.json.
+7. Keep your existing templates/, backgrounds/ image folders, locales/, fonts/, vendor/, analytics-config.js and analytics.js folders/files. Do not delete them.
+8. Commit and push to the GitHub Pages production branch.
 
-Uploading a custom image automatically selects Select your own. The uploaded image remains saved in the editor state when switching to Plain, catalogue templates or Custom colour, so the user can compare modes without re-uploading. The image is used only when Select your own is selected.
+URLS
+- Main adaptive editor: /biodatastudio/studio.html
+- Optional desktop alias: /biodatastudio/studio-desktop.html
+- Optional mobile alias: /biodatastudio/studio-mobile.html
 
-Border options:
-- Thin line
-- Double line
-- Thick 2 pt
-- None
+All three pages use the same app.js and data model. The browser chooses desktop or mobile presentation from screen width. The desktop/mobile alias pages are convenience entry points, not separate applications.
+
+IMPORTANT
+- The patch includes the source files supplied in this conversation, not the full templates/backgrounds/locales/fonts/vendor asset folders. Keep those folders from your existing project.
+- The uploaded background catalogue had malformed JSON (missing commas); the included backgrounds/catalog.json corrects its structure. Ensure the corresponding background image folders exist under backgrounds/.
+- Existing data remains in the browser's localStorage under biodata-studio-v1. This update does not change that storage key.
