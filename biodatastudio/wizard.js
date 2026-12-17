@@ -59,6 +59,25 @@
  const bgcol=$('backgroundColorControl');if(bgcol)group(bgcol,'wizard-control');
  const extra=$('more').parentElement;if(extra)group(extra,'wizard-control-wide');
  const photo=$('photo').parentElement;if(photo)group(photo,'wizard-control-wide');
+ // Mobile-only quick colour palettes: background presets live with the
+ // background step, and border presets live with Border & colours.
+ if(mobile){
+  const makeSwatches=(title,values,apply)=>{
+   const box=document.createElement('div');box.className='mobile-colour-palette';
+   const label=document.createElement('div');label.className='mobile-palette-label';label.textContent=title;box.appendChild(label);
+   const row=document.createElement('div');row.className='mobile-palette-swatches';
+   values.forEach(([name,colour])=>{const b=document.createElement('button');b.type='button';b.className='mobile-colour-swatch';b.title=name;b.setAttribute('aria-label',name);b.style.backgroundColor=colour;b.addEventListener('click',()=>apply(colour));row.appendChild(b)});
+   box.appendChild(row);return box;
+  };
+  const bgPalette=makeSwatches('Background colour',['#fffaf2','#fff1e6','#f8f4e9','#f3f6f2','#eef3f8','#ffffff'].map((c,i)=>[['Ivory','Warm cream','Soft beige','Pale sage','Pale blue','White'][i],c]),colour=>{
+   const sel=$('background'),input=$('backgroundColor');sel.value='custom-color';sel.dispatchEvent(new Event('change',{bubbles:true}));input.value=colour;input.dispatchEvent(new Event('input',{bubbles:true}));
+  });
+  const bgControl=$('background').parentElement;if(bgControl)bgControl.appendChild(bgPalette);
+  const borderPalette=makeSwatches('Boundary colour',['#6e1423','#b08d3c','#8b5e3c','#315f50','#344767','#222222'].map((c,i)=>[['Maroon','Gold','Brown','Green','Navy','Black'][i],c]),colour=>{
+   const input=$('borderColor');input.value=colour;input.dispatchEvent(new Event('input',{bubbles:true}));
+  });
+  const borderControl=$('borderColorControl');if(borderControl)borderControl.appendChild(borderPalette);
+ }
  const actions=preview.querySelector('.act');put(actions,7);const note=$('note');put(note,7);
  const tabs=document.createElement('div');tabs.className='wizard-mobile-tabs';tabs.innerHTML='<button type="button" class="active" data-mobile-view="edit">Edit</button><button type="button" data-mobile-view="preview">Live preview</button>';
  editor.insertBefore(tabs,shell);
@@ -108,6 +127,7 @@
  // The original top-level Edit/Preview switch is desktop-only. Mobile has one
  // persistent pair of tabs: Edit and Live preview.
  if(mobile){
+  document.body.classList.add('biodata-mobile');
   const outer=document.querySelector('.tabs');if(outer)outer.hidden=true;
   document.body.dataset.mobileView='edit';
 
@@ -139,13 +159,21 @@
       fileName=((D.name||'biodata').trim().replace(/\s+/g,'-')||'biodata')+'-biodata.png';mime='image/png';
      }
      const file=new File([blob],fileName,{type:mime});
-     if(navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})){
-      await navigator.share({files:[file],title:'Biodata',text:'Marriage Biodata'+(D.name?': '+D.name:'')});
+     let shared=false;
+     // Some Android browsers report canShare({files}) as false for PDFs even
+     // though the native share sheet accepts them. Try the native file share
+     // first; use the download fallback only if the browser rejects it.
+     if(typeof navigator.share==='function'){
+      try{
+       await navigator.share({files:[file],title:'Biodata',text:'Marriage Biodata'+(D.name?': '+D.name:'')});shared=true;
+      }catch(shareError){if(shareError&&shareError.name==='AbortError')throw shareError;console.warn('Native file share unavailable; downloading instead.',shareError)}
+     }
+     if(shared){
       if(noteEl)noteEl.textContent='Choose WhatsApp in the sharing options to send your biodata.';
       tk('share_whatsapp',{method:'native',format,template:C.tpl});
      }else{
-      const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=fileName;a.click();setTimeout(()=>URL.revokeObjectURL(url),5000);
-      if(noteEl)noteEl.textContent='File downloaded. Open WhatsApp and attach the '+(format==='pdf'?'PDF':'image')+' to your chat.';
+      const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=fileName;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),5000);
+      if(noteEl)noteEl.textContent='The file was downloaded. Open WhatsApp, choose the chat, and attach the '+(format==='pdf'?'PDF':'image')+'.';
       tk('share_whatsapp',{method:'download_fallback',format,template:C.tpl});
      }
     }catch(err){if(err&&err.name==='AbortError'){if(noteEl)noteEl.textContent='';return}console.error(err);if(noteEl)noteEl.textContent='Could not prepare the file. Please try again.';tk('export_error',{format});}

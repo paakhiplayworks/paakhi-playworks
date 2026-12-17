@@ -22,9 +22,9 @@ const S=[
  ['city','text','Current city','वर्तमान शहर'],['native','text','Native place','मूल निवास']]},
 {id:'edu',t:['Education & career','शिक्षा और व्यवसाय'],f:[
  ['qual','text','Highest qualification','उच्चतम शिक्षा'],['college','text','College / university','कॉलेज / विश्वविद्यालय'],
- ['ugDegree','text','Undergraduate degree','स्नातक डिग्री'],['ugCollege','text','Undergraduate college','स्नातक कॉलेज'],
  ['prof','text','Profession / designation','व्यवसाय / पद'],['company','text','Company','कंपनी'],
- ['income','text','Annual income (optional)','वार्षिक आय']]},
+ ['income','text','Annual income (optional)','वार्षिक आय'],
+ ['ugDegree','text','Undergraduate degree','स्नातक डिग्री'],['ugCollege','text','Undergraduate college','स्नातक कॉलेज']]},
 {id:'family',t:['Family details','पारिवारिक विवरण'],f:[
  ['father','text','Father\'s name','पिता का नाम'],['fatherOcc','text','Father\'s occupation','पिता का व्यवसाय'],
  ['mother','text','Mother\'s name','माता का नाम'],['motherOcc','text','Mother\'s occupation','माता का व्यवसाय'],
@@ -201,7 +201,7 @@ function render(){
 }
 const SAMPLE={name:'Aarav Sharma',gender:'Male',dob:'1997-08-15',height:'5.8',marital:'Never married',religion:'Hindu',city:'Mumbai',qual:'B.Tech',prof:'Software Engineer',father:'Rajesh Sharma',fatherOcc:'Businessman',mother:'Sunita Sharma',food:'Vegetarian',hobbies:'Reading, travel, cricket',mobile:'9876543210'};
 const PH=1123,PM=120;
-function paginate(){const sh=$('sheet');sh.querySelectorAll('.bgpg').forEach(e=>e.remove());sh.style.isolation='';sh.querySelectorAll('.pgl').forEach(e=>e.remove());sh.style.height='';
+function paginate(){const sh=$('sheet');sh.querySelectorAll('.bgpg,.mobile-page-borders').forEach(e=>e.remove());sh.style.isolation='';sh.querySelectorAll('.pgl').forEach(e=>e.remove());sh.style.height='';
  // Clear only the spacing adjustments made by the previous pagination pass.
  // Use margins rather than padding on headings: some templates draw a left
  // accent border on h2, and padding would stretch that decorative bar across
@@ -212,6 +212,15 @@ function paginate(){const sh=$('sheet');sh.querySelectorAll('.bgpg').forEach(e=>
   const p=Math.floor(t/PH);let d=0;if(e>(p+1)*PH-PM)d=(p+1)*PH+PM-t;else if(p>0&&t<p*PH+PM)d=p*PH+PM-t;
   if(d>0){const target=f.tagName==='H2'&&f.parentElement&&f.parentElement.classList.contains('sec')?f.parentElement:f;target.style.marginTop=(parseFloat(getComputedStyle(target).marginTop)||0)+d+'px';target.setAttribute('data-pg','1')}});
  const n=Math.max(1,Math.ceil(sh.offsetHeight/PH));sh.style.height=n*PH+'px';
+ // On mobile, draw a real DOM frame for every A4 page. CSS outline alone is
+ // inconsistently captured by html2canvas, which caused borders to disappear
+ // from exported PDFs and images. These frames are included in both exports.
+ if(document.body.classList.contains('biodata-mobile')&&C.bord!=='none'){
+  const frames=document.createElement('div');frames.className='mobile-page-borders';frames.setAttribute('aria-hidden','true');
+  const style=C.bord==='double'?'3px double':(C.bord==='thick2'?'2pt solid':(C.bord==='thick1'?'1pt solid':'1px solid'));
+  for(let k=0;k<n;k++){const f=document.createElement('div');f.className='mobile-page-border';f.style.cssText=`position:absolute;left:22px;right:22px;top:${k*PH+22}px;height:${PH-44}px;box-sizing:border-box;border:${style} ${C.borderColor||'#6e1423'};pointer-events:none`;frames.appendChild(f)}
+  sh.appendChild(frames);
+ }
  for(let k=1;k<n;k++){const g=document.createElement('div');g.className='pgl';g.setAttribute('data-html2canvas-ignore','');g.style.top=k*PH+'px';sh.appendChild(g)}}
 function layout(){paginate();fit()}
 function a4(f,cb){const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const W=1654,H=2339,c=document.createElement('canvas');c.width=W;c.height=H;const k=Math.max(W/im.width,H/im.height),w=im.width*k,h=im.height*k,x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(im,(W-w)/2,(H-h)/2,w,h);cb(c.toDataURL('image/jpeg',.9))};im.src=r.result};r.readAsDataURL(f)}
@@ -300,7 +309,7 @@ async function bgDataUrl(bg){
  }
  return emb||loadBgScript(bg,base)
 }
-function flowLayout(sh){sh.querySelectorAll('.pgl,.bgpg').forEach(e=>e.remove());sh.querySelectorAll('[data-pg]').forEach(e=>{e.style.marginTop='';e.removeAttribute('data-pg')});sh.style.isolation='';sh.style.height='';sh.style.height=Math.max(1,Math.ceil(sh.offsetHeight/PH))*PH+'px'}
+function flowLayout(sh){sh.querySelectorAll('.pgl,.bgpg,.mobile-page-borders').forEach(e=>e.remove());sh.querySelectorAll('[data-pg]').forEach(e=>{e.style.marginTop='';e.removeAttribute('data-pg')});sh.style.isolation='';sh.style.height='';paginate()}
 function placeArtwork(sh,data){
  sh.style.backgroundImage='none';sh.style.isolation='isolate';
  const n=Math.max(1,Math.ceil(sh.offsetHeight/PH));
@@ -401,16 +410,8 @@ async function readBackgroundCatalog(){
  if(!['custom-color','own-artwork'].includes(C.background)&&!BACKGROUNDS.some(b=>b.id===C.background))C.background='plain';
  drawBackgrounds();
 }
-function isLayoutTemplate(t){
- if(!t)return false;
- const id=String(t.id||'').toLowerCase().replace(/[^a-z0-9]+/g,'-');
- const label=String(t.label||t.name||'').toLowerCase();
- return !(['floral-rose','floral-rose-real','floral-rose-real-flowers','rose-petals','rose-petal'].includes(id) ||
-   (/floral\s*rose/.test(label) && /real\s*flowers?/.test(label)) ||
-   (/rose\s*petals?/.test(label) && /background|artwork/.test(label)));
-}
 function gallery(){
- $('gal').innerHTML=TPL.filter(isLayoutTemplate).map(t=>`<button class="tc" data-id="${esc(t.id)}" aria-pressed="${t.id===C.tpl}">
+ $('gal').innerHTML=TPL.map(t=>`<button class="tc" data-id="${esc(t.id)}" aria-pressed="${t.id===C.tpl}">
  <img src="${esc((t._dir||'')+(t.preview||''))}" alt="" onerror="this.style.display='none'">
  <span>${esc(t.label||t.name||t.id)}</span></button>`).join('')
 }
@@ -450,7 +451,7 @@ async function readCatalogTemplates(){
 async function boot(){
  const bundled=(window.BUNDLE&&Array.isArray(window.BUNDLE.templates)?window.BUNDLE.templates:[])
   .filter(validTemplate)
-  .filter(isLayoutTemplate)
+  .filter(t=>!['floral-rose-real','floral-rose'].includes(t.id))
   .map(t=>Object.assign({},t));
  // Always begin with bundled templates. They remain usable if catalog.json or
  // any individual template folder is unavailable.
@@ -460,7 +461,7 @@ async function boot(){
   const catalogTemplates=await readCatalogTemplates();
   // A valid catalog version replaces a bundled version with the same ID.
   // New catalog entries are appended. A failed entry never removes a default.
-  catalogTemplates.filter(isLayoutTemplate).forEach(t=>byId.set(t.id,t));
+  catalogTemplates.filter(t=>!['floral-rose-real','floral-rose'].includes(t.id)).forEach(t=>byId.set(t.id,t));
   TPL=Array.from(byId.values());
  }catch(error){
   console.warn('Template catalogue unavailable; using bundled defaults.',error);
