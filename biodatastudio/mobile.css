@@ -210,7 +210,7 @@
 
 /* Latest mobile refinements: slightly taller preview, vertical-only scrolling, no stale crop. */
 @media(max-width:860px){
- .wizard-pane-content>.panel.prev{height:calc(40svh + 2pt)!important;max-height:calc(40svh + 2pt)!important}
+ .wizard-pane-content>.panel.prev{height:calc(47svh + 2pt)!important;max-height:calc(47svh + 2pt)!important;min-height:220px!important}
  .wizard-pane-content>.panel.prev #wrap,
  body[data-mobile-view="preview"] .panel.prev #wrap{
   width:100%!important;max-width:100%!important;overflow-x:hidden!important;overflow-y:auto!important;
@@ -218,6 +218,33 @@
  }
  .wizard-pane-content>.panel.prev #sheet,
  body[data-mobile-view="preview"] .panel.prev #sheet{transform-origin:top left!important;max-width:none!important}
- body[data-mobile-view="preview"] .panel.prev{height:calc(100svh - 190px + 2pt)!important;max-height:calc(100svh - 190px + 2pt)!important}
+ body[data-mobile-view="preview"] .panel.prev{height:calc(100svh - 170px + 2pt)!important;max-height:calc(100svh - 170px + 2pt)!important}
  .mobile-colour-palette[hidden]{display:none!important}
+}
+
+
+/* Mobile colours: circle swatches only (native colour boxes hidden), four shades per colour. */
+@media(max-width:860px){
+ #backgroundColorControl{display:none!important}
+ #borderColorControl>label,#borderColorControl>input[type=color]{display:none!important}
+ .mobile-palette-swatches{display:grid!important;grid-template-columns:repeat(6,27px);justify-content:space-between;gap:10px 6px}
+ .mobile-colour-swatch.selected{box-shadow:0 0 0 2px #fff,0 0 0 4px #6e1423!important}
+}
+
+/* Two-step share dialog. */
+@media(max-width:860px){
+ .mobile-share-msg{min-height:20px}
+ .mobile-share-actions.single{grid-template-columns:1fr}
+ .mobile-share-card.busy .mobile-share-msg::before{content:"";display:inline-block;width:14px;height:14px;margin-right:8px;vertical-align:-2px;border:2px solid #e4ddd8;border-top-color:#6e1423;border-radius:50%;animation:mshare-spin .8s linear infinite}
+ @keyframes mshare-spin{to{transform:rotate(360deg)}}
+}
+
+/* While exporting a PDF/image, lift the preview's clipping so the whole A4 sheet is rendered (not just the visible window). */
+@media(max-width:860px){
+ body.exporting .panel.prev,
+ body.exporting .wizard-pane-content>.panel.prev,
+ body.exporting[data-mobile-view="preview"] .panel.prev{height:auto!important;max-height:none!important;min-height:0!important;overflow:visible!important}
+ body.exporting #wrap,
+ body.exporting .wizard-pane-content>.panel.prev #wrap,
+ body.exporting[data-mobile-view="preview"] .panel.prev #wrap{width:794px!important;max-width:none!important;height:auto!important;max-height:none!important;overflow:visible!important}
 }

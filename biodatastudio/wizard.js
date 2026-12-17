@@ -62,22 +62,33 @@
  // Mobile-only quick colour palettes: background presets live with the
  // background step, and border presets live with Border & colours.
  if(mobile){
-  const makeSwatches=(title,values,apply)=>{
+  // Circle swatches only (the native colour boxes are hidden on mobile). Each colour comes in four
+  // shades; shades of one colour stack in a column.
+  const BG_FAMILIES=[['Ivory',['#fffdf7','#fffaf2','#fff3e0','#fbe8c8']],['Rose',['#fff7f5','#ffeae4','#fddcd2','#f8cbbd']],['Sage',['#f7fbf6','#ebf4e8','#dcebd7','#cde2c6']],['Sky',['#f6faff','#e9f2fb','#d9e8f6','#c8ddf0']],['Lavender',['#fbf8fe','#f2ecf9','#e6ddf3','#dacdec']],['Grey',['#ffffff','#f6f6f6','#ececec','#e0e0e0']]];
+  const BORDER_FAMILIES=[['Maroon',['#4a0d18','#6e1423','#9a2d40','#c0586a']],['Gold',['#7d5f1d','#b08d3c','#cba75a','#e0c783']],['Brown',['#4d3120','#8b5e3c','#a97d5b','#c9a285']],['Green',['#1c4034','#315f50','#4f8372','#86ad9f']],['Navy',['#1b2a47','#344767','#52709e','#86a3cb']],['Black',['#000000','#222222','#555555','#8c8c8c']]];
+  const makeSwatches=(title,families,apply,input)=>{
    const box=document.createElement('div');box.className='mobile-colour-palette';
    const label=document.createElement('div');label.className='mobile-palette-label';label.textContent=title;box.appendChild(label);
    const row=document.createElement('div');row.className='mobile-palette-swatches';
-   values.forEach(([name,colour])=>{const b=document.createElement('button');b.type='button';b.className='mobile-colour-swatch';b.title=name;b.setAttribute('aria-label',name);b.style.backgroundColor=colour;b.addEventListener('click',()=>apply(colour));row.appendChild(b)});
-   box.appendChild(row);return box;
+   const buttons=[];
+   for(let shade=0;shade<4;shade++)families.forEach(([fam,shades])=>{
+    const colour=shades[shade],b=document.createElement('button');b.type='button';b.className='mobile-colour-swatch';
+    const name=fam+' – shade '+(shade+1);b.title=name;b.setAttribute('aria-label',name);b.setAttribute('aria-pressed','false');b.dataset.colour=colour;b.style.backgroundColor=colour;
+    b.addEventListener('click',()=>{apply(colour);sync()});row.appendChild(b);buttons.push(b);
+   });
+   const sync=()=>{const cur=(input&&input.value||'').toLowerCase();buttons.forEach(b=>{const on=b.dataset.colour===cur;b.classList.toggle('selected',on);b.setAttribute('aria-pressed',on?'true':'false')})};
+   if(input){input.addEventListener('input',sync);input.addEventListener('change',sync)}
+   box.appendChild(row);box.sync=sync;sync();return box;
   };
-  const bgPalette=makeSwatches('Background colour',['#fffaf2','#fff1e6','#f8f4e9','#f3f6f2','#eef3f8','#ffffff'].map((c,i)=>[['Ivory','Warm cream','Soft beige','Pale sage','Pale blue','White'][i],c]),colour=>{
+  const bgPalette=makeSwatches('Background colour',BG_FAMILIES,colour=>{
    const sel=$('background'),input=$('backgroundColor');sel.value='custom-color';sel.dispatchEvent(new Event('change',{bubbles:true}));input.value=colour;input.dispatchEvent(new Event('input',{bubbles:true}));
-  });
+  },$('backgroundColor'));
   const bgControl=$('background').parentElement;if(bgControl)bgControl.appendChild(bgPalette);
-  const syncBgPalette=()=>{bgPalette.hidden=$('background').value!=='custom-color';bgPalette.style.display=bgPalette.hidden?'none':''};
+  const syncBgPalette=()=>{bgPalette.hidden=$('background').value!=='custom-color';bgPalette.style.display=bgPalette.hidden?'none':'';bgPalette.sync()};
   $('background').addEventListener('change',syncBgPalette);syncBgPalette();
-  const borderPalette=makeSwatches('Boundary colour',['#6e1423','#b08d3c','#8b5e3c','#315f50','#344767','#222222'].map((c,i)=>[['Maroon','Gold','Brown','Green','Navy','Black'][i],c]),colour=>{
+  const borderPalette=makeSwatches('Border colour',BORDER_FAMILIES,colour=>{
    const input=$('borderColor');input.value=colour;input.dispatchEvent(new Event('input',{bubbles:true}));
-  });
+  },$('borderColor'));
   const borderControl=$('borderColorControl');if(borderControl)borderControl.appendChild(borderPalette);
  }
  const actions=preview.querySelector('.act');put(actions,7);const note=$('note');put(note,7);
@@ -143,70 +154,71 @@
   // handled by the explicit PDF / image chooser below.
   const localSave=$('save');if(localSave)localSave.remove();
 
-  // Replace the old image-only WhatsApp action with a format chooser. The native
-  // Android share sheet can then send the selected PDF or PNG to WhatsApp.
+  // WhatsApp sharing on mobile is a two-step flow:
+  //   Step 1: choose PDF or image and wait while the file is built.
+  //   Step 2: tap "Share on WhatsApp". Phones only allow navigator.share() straight from a tap, and building
+  //           a PDF takes long enough to use up the first tap, so sharing needs its own fresh tap.
   const wa=$('wa');
   if(wa){
    const chooser=document.createElement('div');
    chooser.className='mobile-share-chooser';chooser.hidden=true;
-   chooser.innerHTML='<div class="mobile-share-card" role="dialog" aria-modal="true" aria-labelledby="mobileShareTitle"><button type="button" class="mobile-share-close" aria-label="Close">×</button><h3 id="mobileShareTitle">Share biodata on WhatsApp</h3><p>Choose the file format you want to share.</p><div class="mobile-share-actions"><button type="button" data-share-format="pdf">Share as PDF</button><button type="button" data-share-format="image">Share as image</button></div></div>';
+   chooser.innerHTML='<div class="mobile-share-card" role="dialog" aria-modal="true" aria-labelledby="mobileShareTitle"><button type="button" class="mobile-share-close" aria-label="Close">×</button><h3 id="mobileShareTitle"></h3><p class="mobile-share-msg" role="status"></p><div class="mobile-share-actions"></div></div>';
    document.body.appendChild(chooser);
-   const close=()=>{chooser.hidden=true};
-   const downloadPrepared=(file,blob,fileName,noteEl,format)=>{
-    const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=fileName;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),5000);
-    if(noteEl)noteEl.textContent='The file was downloaded. Open WhatsApp, choose the chat, and attach the '+(format==='pdf'?'PDF':'image')+'.';
+   const card=chooser.querySelector('.mobile-share-card'),titleEl=chooser.querySelector('h3'),msgEl=chooser.querySelector('.mobile-share-msg'),actionsEl=chooser.querySelector('.mobile-share-actions');
+   let run=0;
+   const noteEl=()=>$('note');
+   const close=()=>{run++;chooser.hidden=true};
+   const setView=(title,msg,buttons,busyState)=>{
+    titleEl.textContent=title;msgEl.textContent=msg;actionsEl.innerHTML='';
+    actionsEl.classList.toggle('single',buttons.length<2);card.classList.toggle('busy',!!busyState);
+    buttons.forEach(([label,fn])=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.addEventListener('click',fn);actionsEl.appendChild(b)});
+   };
+   const caption=()=>'Marriage Biodata'+(D.name?': '+D.name:'');
+   const chooseView=()=>setView('Share biodata on WhatsApp','Step 1: choose the file format. Step 2: tap Share to send it.',[['Share as PDF',()=>prepare('pdf')],['Share as image',()=>prepare('image')]]);
+   const saveToDevice=(blob,fileName,format,label)=>{
+    const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=fileName;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),10000);
     tk('share_whatsapp',{method:'download_fallback',format,template:C.tpl});
+    setView('Saved to your phone','Your '+label+' was downloaded. Open WhatsApp, choose a chat and attach it.',[['Open WhatsApp',()=>{window.location.href='https://wa.me/?text='+encodeURIComponent(caption())}],['Close',close]]);
+   };
+   const readyView=(file,blob,fileName,format,label)=>{
+    const canShare=typeof navigator.share==='function'&&(typeof navigator.canShare!=='function'||navigator.canShare({files:[file]}));
+    const download=()=>saveToDevice(blob,fileName,format,label);
+    const share=async()=>{
+     // navigator.share() is the first thing called here, directly inside the tap.
+     try{
+      await navigator.share({files:[file],title:'Biodata',text:caption()});
+      tk('share_whatsapp',{method:'native',format,template:C.tpl});
+      close();if(noteEl())noteEl().textContent='Choose WhatsApp in the sharing options to send your '+label+'.';
+     }catch(err){
+      if(err&&err.name==='AbortError')return; // they closed the share sheet: leave the Share button available
+      console.warn('Native sharing failed; saving the file instead.',err);download();
+     }
+    };
+    if(canShare)setView('Your '+label+' is ready','Step 2: tap the button below, then choose WhatsApp.',[['Share on WhatsApp',share],['Save instead',download]]);
+    else setView('Your '+label+' is ready','This browser can’t send files straight to WhatsApp. Save it, then attach it in WhatsApp.',[['Save '+label,download],['Close',close]]);
+    if(noteEl())noteEl().textContent='Your '+label+' is ready.';
+   };
+   const prepare=async format=>{
+    const my=++run,label=format==='pdf'?'PDF':'image';
+    setView('Preparing your '+label+'…','Please wait a few seconds and keep this page open.',[],true);
+    if(noteEl())noteEl().textContent='Preparing '+label+'…';
+    try{
+     const base=((D.name||'biodata').trim().replace(/\s+/g,'-')||'biodata')+'-biodata';
+     let blob,fileName,mime;
+     if(format==='pdf'){const pdf=await makePDF();blob=pdf.output('blob');fileName=base+'.pdf';mime='application/pdf'}
+     else{const canvas=await snap();blob=await new Promise((res,rej)=>canvas.toBlob(b=>b?res(b):rej(new Error('Could not create image')),'image/png'));fileName=base+'.png';mime='image/png'}
+     if(my!==run)return; // closed while preparing
+     readyView(new File([blob],fileName,{type:mime}),blob,fileName,format,label);
+    }catch(err){
+     if(my!==run)return;
+     console.error(err);tk('export_error',{format});
+     const msg=err&&err.message==='empty'?'Please fill in some details first.':'We could not prepare the '+label+' ('+String(err&&err.message||err).slice(0,80)+').';
+     setView('Something went wrong',msg,[['Try again',()=>prepare(format)],['Close',close]]);
+     if(noteEl())noteEl().textContent='';
+    }
    };
    chooser.addEventListener('click',e=>{if(e.target===chooser||e.target.closest('.mobile-share-close'))close()});
-   wa.onclick=()=>{const oldReady=chooser.querySelector('[data-pdf-ready]');if(oldReady)oldReady.remove();chooser.hidden=false};
-   chooser.querySelectorAll('[data-share-format]').forEach(btn=>btn.addEventListener('click',async()=>{
-    const format=btn.dataset.shareFormat;close();
-    const noteEl=$('note');if(noteEl)noteEl.textContent='Preparing '+(format==='pdf'?'PDF':'image')+'…';
-    try{
-     let blob,fileName,mime;
-     if(format==='pdf'){
-      const pdf=await makePDF();blob=pdf.output('blob');fileName=((D.name||'biodata').trim().replace(/\s+/g,'-')||'biodata')+'-biodata.pdf';mime='application/pdf';
-     }else{
-      const canvas=await snap();blob=await new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(new Error('Could not create image')),'image/png'));
-      fileName=((D.name||'biodata').trim().replace(/\s+/g,'-')||'biodata')+'-biodata.png';mime='image/png';
-     }
-     const file=new File([blob],fileName,{type:mime});
-     // PDF rendering is asynchronous and can consume Android Chrome's transient
-     // user activation. Prepare the PDF first, then require a fresh explicit tap
-     // to open the native share sheet. This avoids the common NotAllowedError.
-     if(format==='pdf'){
-      const card=chooser.querySelector('.mobile-share-card');
-      let ready=card.querySelector('[data-pdf-ready]');
-      if(!ready){ready=document.createElement('button');ready.type='button';ready.dataset.pdfReady='1';ready.className='pri';ready.style.cssText='width:100%;margin-top:12px';card.appendChild(ready)}
-      ready.textContent='PDF ready — tap to share';
-      if(noteEl)noteEl.textContent='PDF prepared. Tap the button in the sharing panel to open Android sharing.';
-      chooser.hidden=false;
-      ready.onclick=async()=>{
-       // Invoke navigator.share directly from this trusted tap, before awaiting.
-       try{
-        if(typeof navigator.share==='function'){
-         const sharePromise=navigator.share({files:[file],title:'Biodata',text:'Marriage Biodata'+(D.name?': '+D.name:'')});
-         await sharePromise;
-         chooser.hidden=true;ready.remove();if(noteEl)noteEl.textContent='Choose WhatsApp in the sharing options to send your PDF.';
-         tk('share_whatsapp',{method:'native',format:'pdf',template:C.tpl});
-        }else{downloadPrepared(file,blob,fileName,noteEl,'pdf');chooser.hidden=true}
-       }catch(shareError){
-        if(shareError&&shareError.name==='AbortError')return;
-        console.warn('PDF native sharing unavailable; downloading instead.',shareError);
-        downloadPrepared(file,blob,fileName,noteEl,'pdf');chooser.hidden=true;ready.remove();
-       }
-      };
-      return;
-     }
-     let shared=false;
-     if(typeof navigator.share==='function'){
-      try{const sharePromise=navigator.share({files:[file],title:'Biodata',text:'Marriage Biodata'+(D.name?': '+D.name:'')});await sharePromise;shared=true}
-      catch(shareError){if(shareError&&shareError.name==='AbortError')throw shareError;console.warn('Native image sharing unavailable; downloading instead.',shareError)}
-     }
-     if(shared){if(noteEl)noteEl.textContent='Choose WhatsApp in the sharing options to send your image.';tk('share_whatsapp',{method:'native',format,template:C.tpl})}
-     else downloadPrepared(file,blob,fileName,noteEl,format);
-    }catch(err){if(err&&err.name==='AbortError'){if(noteEl)noteEl.textContent='';return}console.error(err);if(noteEl)noteEl.textContent='Could not prepare the file. Please try again.';tk('export_error',{format})}
-   }));
+   wa.onclick=()=>{run++;chooseView();chooser.hidden=false};
   }
  }
  show(0);

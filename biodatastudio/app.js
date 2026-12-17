@@ -323,34 +323,56 @@ async function embedSelectedBackground(sh){
  try{const data=await bgDataUrl(bg);if(bg.fit==='cover')sh.style.backgroundImage='url("'+data+'")';else placeArtwork(sh,data)}
  catch(e){console.warn('Background artwork not embedded:',e);sh.style.backgroundImage='none';BGWARN=true}
 }
+/* Export helpers. On phones the live preview sits inside a clipped, fixed-height box and a 4x canvas can
+   exceed the browser's memory. body.exporting lifts the clipping (see mobile.css) and phones render at a
+   lower scale, falling back to smaller scales if a render fails. Desktop output is unchanged. */
+const IS_MOBILE=()=>window.matchMedia('(max-width: 860px)').matches;
+const exportMode=on=>document.body.classList.toggle('exporting',!!on);
+const opaque=c=>(!c||c==='transparent'||/rgba\(\s*0\s*,\s*0\s*,\s*0\s*,\s*0\s*\)/.test(c))?'#ffffff':c;
+const tick=()=>new Promise(r=>setTimeout(r,30));
 async function snap(sc){if($('sheet').classList.contains('ghost'))throw new Error('empty');await window.libsReady;if(!window.html2canvas)throw new Error('html2canvas not loaded');
- const sh=$('sheet'),oldBg=sh.style.backgroundImage;sh.style.transform='none';$('wrap').style.height='auto';
+ const sh=$('sheet'),oldBg=sh.style.backgroundImage;sh.style.transform='none';$('wrap').style.height='auto';exportMode(true);
  try{await document.fonts.ready;flowLayout(sh);
   await embedSelectedBackground(sh);
-  const H=sh.offsetHeight,s=Math.min(sc||4,14000/H);
-  const cv=await html2canvas(sh,{scale:s,useCORS:true,allowTaint:false,backgroundColor:getComputedStyle(sh).backgroundColor,logging:false,imageTimeout:20000});cv.pages=Math.max(1,Math.round(H/PH));return cv
- }finally{sh.style.backgroundImage=oldBg;layout()}}
+  const H=sh.offsetHeight,mob=IS_MOBILE();
+  let s=Math.min(sc||(mob?2:4),14000/H);if(mob)s=Math.min(s,Math.sqrt(12e6/(794*H)));
+  const bg=opaque(getComputedStyle(sh).backgroundColor);let cv,lastErr;
+  for(const k of(mob?[1,.7]:[1])){
+   try{cv=await html2canvas(sh,{scale:s*k,useCORS:true,allowTaint:false,backgroundColor:bg,logging:false,imageTimeout:20000});break}
+   catch(e){lastErr=e;console.warn('Image render failed at scale '+(s*k),e)}
+  }
+  if(!cv)throw lastErr||new Error('Image could not be built');
+  cv.pages=Math.max(1,Math.round(H/PH));return cv
+ }finally{sh.style.backgroundImage=oldBg;exportMode(false);layout()}}
 async function makePDF(){
  if($('sheet').classList.contains('ghost'))throw new Error('empty');
  await window.libsReady;if(!window.html2canvas)throw new Error('html2canvas not loaded');
  const sh=$('sheet'),oldBg=sh.style.backgroundImage,oldTransform=sh.style.transform;
- sh.style.transform='none';$('wrap').style.height='auto';
+ sh.style.transform='none';$('wrap').style.height='auto';exportMode(true);
  try{
   await document.fonts.ready;paginate();
   await embedSelectedBackground(sh);
-  const pages=Math.max(1,Math.ceil(sh.offsetHeight/PH)),{jsPDF}=window.jspdf,pdf=new jsPDF('p','mm','a4');
-  // 4x the 794px layout width gives ~384 DPI on A4. Render one page at a
-  // time so long biodatas do not force the browser to shrink a single huge canvas.
-  for(let i=0;i<pages;i++){
-   const page=await html2canvas(sh,{x:0,y:i*PH,width:794,height:PH,scale:4,
-    useCORS:true,allowTaint:false,backgroundColor:getComputedStyle(sh).backgroundColor,
-    logging:false,imageTimeout:20000,removeContainer:true});
-   if(i)pdf.addPage();
-   pdf.addImage(page.toDataURL('image/png'),'PNG',0,0,210,297);
-   page.width=1;page.height=1;
+  const pages=Math.max(1,Math.ceil(sh.offsetHeight/PH)),{jsPDF}=window.jspdf,mob=IS_MOBILE(),bg=opaque(getComputedStyle(sh).backgroundColor);
+  // Desktop: 4x the 794px layout width (~384 DPI on A4), PNG, one page at a time.
+  // Phones: 2.5x (~240 DPI) as JPEG, dropping to 2x / 1.5x if the device runs out of memory.
+  let lastErr;
+  for(const sc of(mob?[2.5,2,1.5]:[4])){
+   try{
+    const pdf=new jsPDF('p','mm','a4');
+    for(let i=0;i<pages;i++){
+     const page=await html2canvas(sh,{x:0,y:i*PH,width:794,height:PH,scale:sc,
+      useCORS:true,allowTaint:false,backgroundColor:bg,
+      logging:false,imageTimeout:20000,removeContainer:true});
+     if(i)pdf.addPage();
+     pdf.addImage(mob?page.toDataURL('image/jpeg',.92):page.toDataURL('image/png'),mob?'JPEG':'PNG',0,0,210,297);
+     page.width=1;page.height=1;
+     if(mob)await tick();
+    }
+    return pdf;
+   }catch(e){lastErr=e;console.warn('PDF render failed at scale '+sc,e)}
   }
-  return pdf;
- }finally{sh.style.backgroundImage=oldBg;sh.style.transform=oldTransform;layout()}
+  throw lastErr||new Error('PDF could not be built');
+ }finally{sh.style.backgroundImage=oldBg;sh.style.transform=oldTransform;exportMode(false);layout()}
 }
 async function busy(fn,m){note(m);try{await fn();if(BGWARN){BGWARN=false;setTimeout(()=>{$('note').textContent+=' Background artwork could not be included: re-run tools/build-bundle.py once (it embeds the artwork in bundle.js), or open the site over http(s).'},500)}}catch(e){console.error(e);tk('export_error');note(e&&e.message==='empty'?U('ui.nEmpty','Please fill in some details first.'):U('ui.nFail','Something went wrong. Please try again.')+' ('+String(e&&e.message||e).slice(0,80)+')')}}
 $('pdf').onclick=()=>busy(async()=>{const p=await makePDF();p.save(fname()+'.pdf');tk('export_pdf',{template:C.tpl,lang:C.lang,pages:p.getNumberOfPages()});note(U('ui.nDone','Done.'))},U('ui.nPrep','Preparing your file…'));

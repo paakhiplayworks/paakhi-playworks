@@ -27,4 +27,6 @@
  .wizard-pane-content .ctl{display:contents}
  .wizard-pane-content .language-row,.wizard-pane-content .heading-row{width:100%}
  .wizard-pane-content .trbox{width:100%}
+ /* WhatsApp sharing and local-device saving are mobile features: not shown on desktop. */
+ #wa,#save{display:none!important}
 }

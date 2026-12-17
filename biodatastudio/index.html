@@ -137,6 +137,9 @@ const sd={};addEventListener('scroll',()=>{const p=(scrollY+innerHeight)/documen
    t._catalogLabel=entry.label||entry.name||t.label||t.name||t.id.replace(/[-_]+/g,' ').replace(/\b\w/g,c=>c.toUpperCase());
    t._d=t._d||t._dir||('templates/'+(entry.path||t.id)+'/');
   });
+  /* Templates that should not appear on the landing page (they stay available inside the studio). */
+  const HIDE_ON_LANDING=['floral-rose-real'];
+  for(let i=T.length-1;i>=0;i--)if(HIDE_ON_LANDING.includes(T[i].id))T.splice(i,1);
   if(!T.length)throw 0;
   g.innerHTML=T.map(t=>`<a class="tc" data-cta href="studio.html?tpl=${encodeURIComponent(t.id)}"><img src="${t._d}${t.preview}" alt="${esc(t._catalogLabel)} biodata template" loading="lazy"><b>${esc(t._catalogLabel)}</b></a>`).join('');
   document.getElementById('heroImg').src=T[0]._d+T[0].preview;
