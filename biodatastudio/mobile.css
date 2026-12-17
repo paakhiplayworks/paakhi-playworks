@@ -88,3 +88,49 @@
  .wizard-pane-content #form details{margin-bottom:6px}
  body[data-mobile-view="preview"] .panel.prev{padding:6px;margin:0 0 6px}
 }
+
+/* Final mobile spacing and independently scrollable live-preview refinements. */
+@media(max-width:860px){
+ /* Pull the Edit / Live preview tabs closer to the top of the page. */
+ main{padding-top:1px!important}
+ .panel.form{padding-top:5px!important}
+ .wizard-mobile-tabs{margin-top:0!important;margin-bottom:5px!important;padding-top:0!important;padding-bottom:2px!important;top:44px!important}
+
+ /* Slightly enlarge the step pills so labels such as Your details and Choose a layout are easier to tap. */
+ .wizard-steps{gap:5px!important;padding:2px 0 5px!important}
+ .wizard-steps button{min-height:32px!important;padding:6px 10px!important;font-size:10.5px!important;line-height:1.15!important}
+
+ /* Keep the preview in a bounded viewport and let the user scroll the page inside it. */
+ .wizard-pane-content>.panel.prev{
+  max-height:40vh!important;
+  overflow:hidden!important;
+  display:flex!important;
+  flex-direction:column!important;
+ }
+ .wizard-pane-content>.panel.prev #wrap{
+  flex:1 1 auto!important;
+  min-height:0!important;
+  max-height:calc(40vh - 12px)!important;
+  overflow-x:hidden!important;
+  overflow-y:auto!important;
+  -webkit-overflow-scrolling:touch!important;
+  overscroll-behavior:contain!important;
+  touch-action:pan-y!important;
+ }
+ body[data-mobile-view="preview"] .panel.prev{
+  max-height:calc(100dvh - 150px)!important;
+  overflow:hidden!important;
+  display:flex!important;
+  flex-direction:column!important;
+ }
+ body[data-mobile-view="preview"] .panel.prev #wrap{
+  flex:1 1 auto!important;
+  min-height:0!important;
+  max-height:calc(100dvh - 175px)!important;
+  overflow-x:hidden!important;
+  overflow-y:auto!important;
+  -webkit-overflow-scrolling:touch!important;
+  overscroll-behavior:contain!important;
+  touch-action:pan-y!important;
+ }
+}
