@@ -107,6 +107,50 @@
  });
  // The original top-level Edit/Preview switch is desktop-only. Mobile has one
  // persistent pair of tabs: Edit and Live preview.
- if(mobile){const outer=document.querySelector('.tabs');if(outer)outer.hidden=true;document.body.dataset.mobileView='edit'}
+ if(mobile){
+  const outer=document.querySelector('.tabs');if(outer)outer.hidden=true;
+  document.body.dataset.mobileView='edit';
+
+  // The local-device save control is intentionally removed on mobile. Progress
+  // remains recoverable through the existing app persistence; final sharing is
+  // handled by the explicit PDF / image chooser below.
+  const localSave=$('save');if(localSave)localSave.remove();
+
+  // Replace the old image-only WhatsApp action with a format chooser. The native
+  // Android share sheet can then send the selected PDF or PNG to WhatsApp.
+  const wa=$('wa');
+  if(wa){
+   const chooser=document.createElement('div');
+   chooser.className='mobile-share-chooser';chooser.hidden=true;
+   chooser.innerHTML='<div class="mobile-share-card" role="dialog" aria-modal="true" aria-labelledby="mobileShareTitle"><button type="button" class="mobile-share-close" aria-label="Close">×</button><h3 id="mobileShareTitle">Share biodata on WhatsApp</h3><p>Choose the file format you want to share.</p><div class="mobile-share-actions"><button type="button" data-share-format="pdf">Share as PDF</button><button type="button" data-share-format="image">Share as image</button></div></div>';
+   document.body.appendChild(chooser);
+   const close=()=>{chooser.hidden=true};
+   chooser.addEventListener('click',e=>{if(e.target===chooser||e.target.closest('.mobile-share-close'))close()});
+   wa.onclick=()=>{chooser.hidden=false};
+   chooser.querySelectorAll('[data-share-format]').forEach(btn=>btn.addEventListener('click',async()=>{
+    const format=btn.dataset.shareFormat;close();
+    const noteEl=$('note');if(noteEl)noteEl.textContent='Preparing '+(format==='pdf'?'PDF':'image')+'…';
+    try{
+     let blob,fileName,mime;
+     if(format==='pdf'){
+      const pdf=await makePDF();blob=pdf.output('blob');fileName=((D.name||'biodata').trim().replace(/\s+/g,'-')||'biodata')+'-biodata.pdf';mime='application/pdf';
+     }else{
+      const canvas=await snap();blob=await new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(new Error('Could not create image')),'image/png'));
+      fileName=((D.name||'biodata').trim().replace(/\s+/g,'-')||'biodata')+'-biodata.png';mime='image/png';
+     }
+     const file=new File([blob],fileName,{type:mime});
+     if(navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})){
+      await navigator.share({files:[file],title:'Biodata',text:'Marriage Biodata'+(D.name?': '+D.name:'')});
+      if(noteEl)noteEl.textContent='Choose WhatsApp in the sharing options to send your biodata.';
+      tk('share_whatsapp',{method:'native',format,template:C.tpl});
+     }else{
+      const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=fileName;a.click();setTimeout(()=>URL.revokeObjectURL(url),5000);
+      if(noteEl)noteEl.textContent='File downloaded. Open WhatsApp and attach the '+(format==='pdf'?'PDF':'image')+' to your chat.';
+      tk('share_whatsapp',{method:'download_fallback',format,template:C.tpl});
+     }
+    }catch(err){if(err&&err.name==='AbortError'){if(noteEl)noteEl.textContent='';return}console.error(err);if(noteEl)noteEl.textContent='Could not prepare the file. Please try again.';tk('export_error',{format});}
+   }));
+  }
+ }
  show(0);
 })();

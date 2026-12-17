@@ -134,3 +134,66 @@
   touch-action:pan-y!important;
  }
 }
+
+
+/* Mobile share-format chooser; desktop is unaffected. */
+@media(max-width:860px){
+ .mobile-share-chooser{position:fixed;inset:0;z-index:1000;display:flex;align-items:flex-end;justify-content:center;padding:14px;background:rgba(25,15,15,.42)}
+ .mobile-share-chooser[hidden]{display:none!important}
+ .mobile-share-card{position:relative;width:min(100%,480px);padding:22px 18px calc(18px + env(safe-area-inset-bottom,0px));border-radius:18px 18px 12px 12px;background:#fff;box-shadow:0 -8px 32px rgba(0,0,0,.16);color:#2a1a1a}
+ .mobile-share-card h3{margin:0 36px 6px 0;color:#6e1423;font:700 21px 'Cormorant Garamond',serif}
+ .mobile-share-card p{margin:0 0 16px;color:#756b67;font-size:13px}
+ .mobile-share-close{position:absolute;right:12px;top:10px;width:34px;min-height:34px;padding:0;border-radius:50%;font-size:22px;line-height:1}
+ .mobile-share-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+ .mobile-share-actions button{min-height:46px;padding:10px 8px;border:1px solid #6e1423;border-radius:10px;background:#6e1423;color:#fff;font-size:14px;font-weight:600}
+ .mobile-share-actions button+button{background:#fff;color:#6e1423}
+}
+
+
+/* Combined mobile spacing + nested preview scrolling (desktop unaffected). */
+@media screen and (max-width: 860px) {
+  main { padding-top: 0 !important; }
+  .panel.form { padding-top: 3px !important; }
+  .wizard-mobile-tabs {
+    margin-top: 0 !important; margin-bottom: 5px !important;
+    padding-top: 0 !important; padding-bottom: 2px !important;
+    top: 42px !important;
+  }
+  .wizard-steps { gap: 5px !important; padding: 3px 0 6px !important; }
+  .wizard-steps button {
+    min-height: 35px !important; padding: 7px 11px !important;
+    font-size: 11px !important; line-height: 1.15 !important;
+  }
+  /* Design-step preview is a fixed-height viewport; scroll only inside the preview. */
+  .wizard-pane-content > .panel.prev {
+    display: flex !important; flex-direction: column !important;
+    height: 40svh !important; max-height: 40svh !important;
+    min-height: 190px !important; overflow: hidden !important;
+    overscroll-behavior: contain !important;
+  }
+  .wizard-pane-content > .panel.prev #wrap {
+    display: block !important; flex: 1 1 auto !important;
+    width: 100% !important; height: 100% !important;
+    min-height: 0 !important; max-height: none !important;
+    overflow-x: auto !important; overflow-y: scroll !important;
+    -webkit-overflow-scrolling: touch !important;
+    overscroll-behavior: contain !important; touch-action: pan-y !important;
+  }
+  .wizard-pane-content > .panel.prev #sheet {
+    transform-origin: top left !important;
+  }
+  /* The dedicated Live preview tab gets its own scrollable viewport too. */
+  body[data-mobile-view="preview"] .panel.prev {
+    display: flex !important; flex-direction: column !important;
+    height: calc(100svh - 190px) !important;
+    max-height: calc(100svh - 190px) !important;
+    min-height: 220px !important; overflow: hidden !important;
+  }
+  body[data-mobile-view="preview"] .panel.prev #wrap {
+    flex: 1 1 auto !important; height: 100% !important;
+    min-height: 0 !important; max-height: none !important;
+    overflow-x: auto !important; overflow-y: scroll !important;
+    -webkit-overflow-scrolling: touch !important;
+    overscroll-behavior: contain !important; touch-action: pan-y !important;
+  }
+}
