@@ -401,8 +401,16 @@ async function readBackgroundCatalog(){
  if(!['custom-color','own-artwork'].includes(C.background)&&!BACKGROUNDS.some(b=>b.id===C.background))C.background='plain';
  drawBackgrounds();
 }
+function isLayoutTemplate(t){
+ if(!t)return false;
+ const id=String(t.id||'').toLowerCase().replace(/[^a-z0-9]+/g,'-');
+ const label=String(t.label||t.name||'').toLowerCase();
+ return !(['floral-rose','floral-rose-real','floral-rose-real-flowers','rose-petals','rose-petal'].includes(id) ||
+   (/floral\s*rose/.test(label) && /real\s*flowers?/.test(label)) ||
+   (/rose\s*petals?/.test(label) && /background|artwork/.test(label)));
+}
 function gallery(){
- $('gal').innerHTML=TPL.map(t=>`<button class="tc" data-id="${esc(t.id)}" aria-pressed="${t.id===C.tpl}">
+ $('gal').innerHTML=TPL.filter(isLayoutTemplate).map(t=>`<button class="tc" data-id="${esc(t.id)}" aria-pressed="${t.id===C.tpl}">
  <img src="${esc((t._dir||'')+(t.preview||''))}" alt="" onerror="this.style.display='none'">
  <span>${esc(t.label||t.name||t.id)}</span></button>`).join('')
 }
@@ -442,7 +450,7 @@ async function readCatalogTemplates(){
 async function boot(){
  const bundled=(window.BUNDLE&&Array.isArray(window.BUNDLE.templates)?window.BUNDLE.templates:[])
   .filter(validTemplate)
-  .filter(t=>!['floral-rose-real','floral-rose'].includes(t.id))
+  .filter(isLayoutTemplate)
   .map(t=>Object.assign({},t));
  // Always begin with bundled templates. They remain usable if catalog.json or
  // any individual template folder is unavailable.
@@ -452,7 +460,7 @@ async function boot(){
   const catalogTemplates=await readCatalogTemplates();
   // A valid catalog version replaces a bundled version with the same ID.
   // New catalog entries are appended. A failed entry never removes a default.
-  catalogTemplates.filter(t=>!['floral-rose-real','floral-rose'].includes(t.id)).forEach(t=>byId.set(t.id,t));
+  catalogTemplates.filter(isLayoutTemplate).forEach(t=>byId.set(t.id,t));
   TPL=Array.from(byId.values());
  }catch(error){
   console.warn('Template catalogue unavailable; using bundled defaults.',error);

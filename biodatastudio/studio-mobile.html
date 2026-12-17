@@ -144,11 +144,23 @@ summary .sh input{width:auto}
 #sheet .ft{text-align:center;margin-top:26px;color:var(--mut2);font-size:12px}
 @media(max-width:860px){
  .custom-colour-row{grid-template-columns:1fr 1fr}
- main{grid-template-columns:1fr;padding:12px}
- .tabs{display:flex;gap:8px;padding:10px 12px;position:sticky;top:0;background:var(--bg);z-index:5}
+ main{display:flex;flex-direction:column;gap:14px;padding:10px}
+ .tabs{display:flex;gap:8px;padding:10px 12px;position:sticky;top:0;background:var(--bg);z-index:20;border-bottom:1px solid var(--line)}
  .tabs button{flex:1}.tabs button.on{background:var(--mar);color:#fff}
- body[data-v=edit] .prev,body[data-v=view] .form{display:none}
- .prev{position:static}
+ /* In Edit, keep the live A4 preview above all editing controls. */
+ body[data-v=edit] .prev{display:block;order:0;position:static}
+ body[data-v=edit] .form{display:block;order:1}
+ /* Live Preview is a focused view; tabs remain available to return to Edit. */
+ body[data-v=view] .prev{display:block;order:0;position:static}
+ body[data-v=view] .form{display:none}
+ .layout-heading{margin-top:4px}
+ #wrap{max-width:100%;margin:0 auto}
+ .prev .act{display:grid;grid-template-columns:1fr 1fr}
+ .prev .act button{width:100%;padding:9px 8px}
+ .gal{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+ .tc{width:100%;min-width:0}
+ .tc img{width:100%;}
+ .fgrid{grid-template-columns:1fr 1fr}
 }
 @media(prefers-reduced-motion:no-preference){button{transition:background .15s}}
 </style>
@@ -160,10 +172,10 @@ summary .sh input{width:auto}
  <a class="logo" id="ttl" href="index.html" style="text-decoration:none">Biodata Studio</a>
  <div class="bar"><select id="ui" aria-label="Website language" style="width:auto"><option value="en">English</option><option value="hi">हिन्दी (Hindi)</option><option value="pa">ਪੰਜਾਬੀ (Punjabi)</option><option value="gu">ગુજરાતી (Gujarati)</option><option value="mr">मराठी (Marathi)</option><option value="bn">বাংলা (Bengali)</option><option value="ta">தமிழ் (Tamil)</option><option value="te">తెలుగు (Telugu)</option><option value="kn">ಕನ್ನಡ (Kannada)</option><option value="ml">മലയാളം (Malayalam)</option></select><button id="reset" data-u="ui.new">New biodata</button></div>
 </header>
-<div class="tabs"><button class="on" data-t="edit" data-u="ui.edit">Edit</button><button data-t="view" data-u="ui.preview">Preview</button></div>
+<div class="tabs"><button class="on" data-t="edit">Edit</button><button data-t="view">Live Preview</button></div>
 <main>
 <section class="panel form">
- <h2 class="layout-heading">Layout</h2><div class="gal" id="gal" role="group" aria-label="Templates"></div>
+ <h2 class="layout-heading">Edit</h2><div class="gal" id="gal" role="group" aria-label="Templates"></div>
  <div class="ctl">
   <div class="language-row">
    <div><label for="lang" data-u="ui.lang">Biodata language</label><select id="lang"><option value="en">English</option><option value="hi">हिन्दी (Hindi)</option><option value="pa">ਪੰਜਾਬੀ (Punjabi)</option><option value="gu">ગુજરાતી (Gujarati)</option><option value="mr">मराठी (Marathi)</option><option value="bn">বাংলা (Bengali)</option><option value="ta">தமிழ் (Tamil)</option><option value="te">తెలుగు (Telugu)</option><option value="kn">ಕನ್ನಡ (Kannada)</option><option value="ml">മലയാളം (Malayalam)</option></select></div>
