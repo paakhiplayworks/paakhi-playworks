@@ -24,6 +24,20 @@
  const bottom=document.createElement('div');bottom.className='wizard-bottom';bottom.innerHTML='<button type="button" id="wizardBack">← Back</button><button type="button" class="pri" id="wizardNext">Continue →</button>';
  if(oldHeading)oldHeading.remove(); editor.insertBefore(shell,form);shell.append(top,body,bottom);
  const nav=top.querySelector('.wizard-steps');
+ // On mobile, offer only the four core layouts requested. Hide their large SVG/image thumbnails.
+ if(mobile){
+  const filterCoreLayouts=()=>{
+   const cards=Array.from(gal.children);
+   cards.forEach(card=>{
+    const label=(card.textContent||card.getAttribute('aria-label')||'').trim().toLowerCase();
+    const keep=['classic','modern','royal','elegant'].some(name=>label.includes(name));
+    card.hidden=!keep;
+    card.querySelectorAll('img,svg').forEach(media=>media.style.display='none');
+   });
+  };
+  filterCoreLayouts();
+  new MutationObserver(filterCoreLayouts).observe(gal,{childList:true,subtree:true});
+ }
  steps.forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.textContent=(i+1)+'. '+s[0];b.dataset.go=String(i);nav.appendChild(b)});
  const put=(node,i)=>{if(node)panes[i].appendChild(node)};
  put(form,0); put(gal,1);

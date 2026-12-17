@@ -47,3 +47,44 @@
  body[data-mobile-view="preview"] .panel.prev .act button{width:100%}
  body[data-mobile-view="edit"] main>.panel.prev{display:none}
 }
+
+/* Compact mobile wizard: keep each design step compact enough to see preview and choices together. */
+@media(max-width:860px){
+ body{padding-bottom:calc(58px + env(safe-area-inset-bottom,0px))}
+ header.top{padding:6px 10px}
+ header.top .logo{font-size:18px}
+ .bar{gap:5px}
+ .bar select{max-width:96px!important;min-height:32px;padding:5px 7px;font-size:11px}
+ #reset{padding:5px 8px;font-size:11px;min-height:32px}
+ main{padding:5px 8px}
+ .panel.form{padding:9px;border-radius:12px;margin-bottom:6px}
+ .wizard-mobile-tabs{gap:5px;margin:0 0 7px;padding:3px 0;top:48px}
+ .wizard-mobile-tabs button{min-height:34px!important;padding:5px 8px!important;font-size:13px!important;border-radius:8px!important}
+ .wizard-top{margin-bottom:8px}
+ .wizard-kicker{font-size:9px;margin-bottom:4px;letter-spacing:.12em}
+ .wizard-progress{height:4px}
+ .wizard-step-count{font-size:10px;margin:4px 0}
+ .wizard-steps{gap:4px;padding:1px 0 5px}
+ .wizard-steps button{min-height:27px;padding:4px 7px;font-size:9px}
+ .wizard-pane h2{font-size:20px;margin:0 0 2px}
+ .wizard-desc{font-size:11px;line-height:1.25;margin:0 0 7px}
+ .wizard-pane-content{gap:7px}
+ .wizard-control,.wizard-control-wide{padding:7px;border-radius:8px}
+ .wizard-control label,.wizard-control-wide>label,.wizard-pane-content label{font-size:11px}
+ .wizard-pane-content select,.wizard-pane-content input:not([type=checkbox]):not([type=color]):not([type=file]){min-height:32px;padding:6px 8px;font-size:12px}
+ .wizard-pane-content .gal{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:0}
+ .wizard-pane-content .tc{min-height:34px;padding:6px 4px;font-size:11px;line-height:1.1;align-items:center;justify-content:center;text-align:center;border-radius:7px}
+ .wizard-pane-content .tc img,.wizard-pane-content .tc svg{display:none!important}
+ .wizard-pane-content .tc .thumb,.wizard-pane-content .tc .preview-image,.wizard-pane-content .tc .template-preview{display:none!important}
+ .wizard-pane-content>.panel.prev{padding:5px;border-radius:8px;margin:0 0 2px}
+ .wizard-pane-content>.panel.prev #wrap{max-height:42vh;overflow:hidden}
+ .wizard-pane-content>.panel.prev #sheet{transform-origin:top left}
+ .wizard-pane-content>.panel.prev .act{display:none!important}
+ .wizard-pane-content>.panel.prev #note{display:none!important}
+ .wizard-bottom{gap:7px;padding:6px 10px calc(6px + env(safe-area-inset-bottom,0px))}
+ .wizard-bottom button{min-height:36px!important;padding:6px 10px!important;font-size:12px!important;border-radius:8px!important}
+ .wizard-pane-content .language-row,.wizard-pane-content .heading-row{gap:6px}
+ .wizard-pane-content .custom-colour-row{gap:6px}
+ .wizard-pane-content #form details{margin-bottom:6px}
+ body[data-mobile-view="preview"] .panel.prev{padding:6px;margin:0 0 6px}
+}
