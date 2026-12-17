@@ -206,3 +206,18 @@
  .mobile-colour-swatch{width:27px!important;height:27px!important;min-height:27px!important;flex:0 0 27px;padding:0!important;border:1px solid #cfc8c3!important;border-radius:50%!important;box-shadow:0 0 0 2px #fff,0 0 0 3px #e4ddd8}
  .mobile-colour-swatch:focus-visible{outline:2px solid #6e1423;outline-offset:3px}
 }
+
+
+/* Latest mobile refinements: slightly taller preview, vertical-only scrolling, no stale crop. */
+@media(max-width:860px){
+ .wizard-pane-content>.panel.prev{height:calc(40svh + 2pt)!important;max-height:calc(40svh + 2pt)!important}
+ .wizard-pane-content>.panel.prev #wrap,
+ body[data-mobile-view="preview"] .panel.prev #wrap{
+  width:100%!important;max-width:100%!important;overflow-x:hidden!important;overflow-y:auto!important;
+  scrollbar-width:none!important;-webkit-overflow-scrolling:touch!important;touch-action:pan-y!important;
+ }
+ .wizard-pane-content>.panel.prev #sheet,
+ body[data-mobile-view="preview"] .panel.prev #sheet{transform-origin:top left!important;max-width:none!important}
+ body[data-mobile-view="preview"] .panel.prev{height:calc(100svh - 190px + 2pt)!important;max-height:calc(100svh - 190px + 2pt)!important}
+ .mobile-colour-palette[hidden]{display:none!important}
+}
