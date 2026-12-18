@@ -16,9 +16,9 @@ const MS=[['Never married','अविवाहित'],['Divorced','तलाक
 const S=[
 {id:'basic',t:['Basic details','व्यक्तिगत विवरण'],f:[
  ['name','text','Full name','पूरा नाम'],['gender','sel','Gender','लिंग',[['Male','पुरुष'],['Female','महिला']]],
- ['dob','date','Date of birth','जन्म तिथि'],['height','text','Height (e.g. 5\'8" or 172 cm)','ऊँचाई'],
+ ['dob','date','Date of birth','जन्म तिथि'],['height','text','Height (e.g. 5.8 or 5\'8" or 172 cm)','ऊँचाई'],
  ['marital','sel','Marital status','वैवाहिक स्थिति',MS],['religion','text','Religion','धर्म'],
- ['caste','text','Caste / community (optional)','जाति / समुदाय'],['tongue','text','Mother tongue','मातृभाषा'],
+ ['caste','text','Caste / community','जाति / समुदाय'],['tongue','text','Mother tongue','मातृभाषा'],
  ['city','text','Current city','वर्तमान शहर'],['native','text','Native place','मूल निवास']]},
 {id:'edu',t:['Education & career','शिक्षा और व्यवसाय'],f:[
  ['qual','text','Highest qualification','उच्चतम शिक्षा'],['college','text','College / university','कॉलेज / विश्वविद्यालय'],
@@ -39,7 +39,14 @@ const S=[
  ['paternalUncle','text','Paternal uncle','चाचा / ताऊ'],['paternalAunt','text','Paternal aunt','चाची / ताई'],
  ['maternalUncle','text','Maternal uncle','मामा'],['maternalAunt','text','Maternal aunt','मामी']]},
 {id:'life',t:['Lifestyle & about','जीवनशैली और परिचय'],f:[
- ['food','sel','Food preference','खान-पान',[['Vegetarian','शाकाहारी'],['Non-vegetarian','मांसाहारी'],['Eggetarian','अंडाहारी']]],
+ ['food','sel','Food preference','खान-पान',[
+  ['Vegetarian','शाकाहारी'],
+  ['Non-vegetarian','मांसाहारी'],
+  ['Eggetarian','अंडाहारी'],
+  ['Vegan','वीगन'],
+  ['Jain vegetarian','जैन शाकाहारी'],
+  ['Pescatarian','मछली खाने वाले'],
+]],
  ['langs','text','Languages known','ज्ञात भाषाएँ'],['hobbies','text','Hobbies & interests','शौक'],
  ['intro','area','About me','मेरे बारे में']]},
 {id:'horo',t:['Horoscope','कुंडली विवरण'],off:true,f:[
