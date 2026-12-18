@@ -384,6 +384,8 @@ async function makePDF(){
 async function busy(fn,m){note(m);try{await fn();if(BGWARN){BGWARN=false;setTimeout(()=>{$('note').textContent+=' Background artwork could not be included: re-run tools/build-bundle.py once (it embeds the artwork in bundle.js), or open the site over http(s).'},500)}}catch(e){console.error(e);tk('export_error');note(e&&e.message==='empty'?U('ui.nEmpty','Please fill in some details first.'):U('ui.nFail','Something went wrong. Please try again.')+' ('+String(e&&e.message||e).slice(0,80)+')')}}
 $('pdf').onclick=()=>busy(async()=>{const p=await makePDF();p.save(fname()+'.pdf');tk('export_pdf',{template:C.tpl,lang:C.lang,pages:p.getNumberOfPages()});note(U('ui.nDone','Done.'))},U('ui.nPrep','Preparing your file…'));
 $('png').onclick=()=>busy(async()=>{const c=await snap();c.toBlob(b=>{dl(b,fname()+'.png');tk('export_png',{template:C.tpl,lang:C.lang});note(U('ui.nDone','Done.'))})},U('ui.nPrep','Preparing your file…'));
+/* Funnel: count every tap on Download PDF / Download image (the export_pdf / export_png events below fire only when the file was actually built). */
+['pdf','png'].forEach(id=>{const h=$(id).onclick;$(id).onclick=function(e){tk('export_click',{format:id==='png'?'image':'pdf'});return h.call(this,e)}});
 $('wa').onclick=()=>busy(async()=>{
  const c=await snap(),b=await new Promise(r=>c.toBlob(r)),f=new File([b],fname()+'.png',{type:'image/png'}),txt=T('title','Marriage Biodata')+': '+(D.name||'');
  if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],text:txt});note(U('ui.nShare','Share sheet opened. Choose WhatsApp to send.'));tk('share_whatsapp',{method:'native',template:C.tpl});return}catch(e){if(e.name==='AbortError'){note('');return}}}

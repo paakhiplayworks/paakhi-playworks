@@ -1,6 +1,8 @@
 /* Guided Biodata Studio wizard. Shared logic remains unchanged; mobile-only preview flow is enabled below. */
 (function(){
  const $=id=>document.getElementById(id);
+ const once=(k,n,p)=>{try{window.trackOnce&&trackOnce(k,n,p)}catch(e){}};
+ const STEP_EVENTS=['step_1_details','step_2_layout','step_3_background','step_4_photo','step_5_language','step_6_heading','step_7_border_colours','step_8_preview_download'];
  const form=$('form'), gal=$('gal'), ctl=document.querySelector('.ctl'), trbox=document.querySelector('.trbox');
  const main=document.querySelector('main'), editor=document.querySelector('.panel.form'), preview=document.querySelector('.panel.prev');
  if(!form||!gal||!ctl||!editor||!preview)return;
@@ -108,6 +110,7 @@
  }
  function show(n){
   current=Math.max(0,Math.min(steps.length-1,n));
+  once('step'+current,STEP_EVENTS[current],{step:current+1,step_label:steps[current][0]}); // funnel: first time each step is opened
   document.querySelectorAll('.wizard-pane').forEach((p,i)=>p.hidden=i!==current);
   nav.querySelectorAll('button').forEach((b,i)=>{b.classList.toggle('active',i===current);b.classList.toggle('complete',i<current);b.setAttribute('aria-current',i===current?'step':'false')});
   $('wizardProgress').style.width=((current+1)/steps.length*100)+'%';
@@ -131,6 +134,7 @@
  tabs.addEventListener('click',e=>{
   const b=e.target.closest('[data-mobile-view]');if(!b)return;
   mobileView=b.dataset.mobileView;
+  if(mobileView==='preview')once('live_preview','live_preview_view');
   document.body.dataset.mobileView=mobileView;
   tabs.querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));
   if(mobileView==='preview'){
@@ -181,7 +185,7 @@
     setView('Saved to your phone','Your '+label+' was downloaded. Open WhatsApp, choose a chat and attach it.',[['Open WhatsApp',()=>{window.location.href='https://wa.me/?text='+encodeURIComponent(caption())}],['Close',close]]);
    };
    const readyView=(file,blob,fileName,format,label)=>{
-    const canShare=typeof navigator.share==='function'&&(typeof navigator.canShare!=='function'||navigator.canShare({files:[file]}));
+    tk('share_ready',{format});const canShare=typeof navigator.share==='function'&&(typeof navigator.canShare!=='function'||navigator.canShare({files:[file]}));
     const download=()=>saveToDevice(blob,fileName,format,label);
     const share=async()=>{
      // navigator.share() is the first thing called here, directly inside the tap.
@@ -199,7 +203,7 @@
     if(noteEl())noteEl().textContent='Your '+label+' is ready.';
    };
    const prepare=async format=>{
-    const my=++run,label=format==='pdf'?'PDF':'image';
+    const my=++run,label=format==='pdf'?'PDF':'image';tk('share_format',{format});
     setView('Preparing your '+label+'…','Please wait a few seconds and keep this page open.',[],true);
     if(noteEl())noteEl().textContent='Preparing '+label+'…';
     try{
@@ -218,7 +222,7 @@
     }
    };
    chooser.addEventListener('click',e=>{if(e.target===chooser||e.target.closest('.mobile-share-close'))close()});
-   wa.onclick=()=>{run++;chooseView();chooser.hidden=false};
+   wa.onclick=()=>{run++;tk('share_open');chooseView();chooser.hidden=false};
   }
  }
  show(0);

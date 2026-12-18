@@ -8,7 +8,7 @@
 <meta property="og:title" content="Marriage Biodata Maker">
 <meta property="og:description" content="Beautiful matrimonial biodata in Hindi, English and 8 more languages. PDF download and WhatsApp sharing.">
 <meta property="og:image" content="images/og-share.jpg"><!-- add a 1200x630 image -->
-<script src="bundle.js"></script><script src="analytics-config.js"></script><script src="analytics.js"></script>
+<script src="bundle.js"></script><script src="analytics-config.js"></script><script src="analytics.js?v=20261218-funnel"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"Is the biodata maker free?","acceptedAnswer":{"@type":"Answer","text":"Creating and previewing your biodata is free and needs no sign-up."}},
 {"@type":"Question","name":"Can I make a marriage biodata for a boy or a girl?","acceptedAnswer":{"@type":"Answer","text":"Yes. The same form works for both, and you can choose from several biodata formats."}},
@@ -79,7 +79,7 @@ footer a{margin:0 10px;text-decoration:none}
  <div>
   <h1>Marriage biodata, made beautiful in minutes</h1>
   <p class="lead">Create a marriage biodata format for boy or girl, in Hindi or English or language of your choice. Pick a template, see it update live, then download a PDF and share it on WhatsApp.</p>
-  <div class="cta"><a class="btn pri" data-cta href="studio.html">Create Biodata</a><a class="btn" href="#templates">Explore Templates</a></div>
+  <div class="cta"><a class="btn pri" data-cta href="studio.html">Create Biodata</a><a class="btn" data-cta="explore_templates" href="#templates">Explore Templates</a></div>
   <ul class="chips"><li>Free preview</li><li>10 Indian languages</li><li>PDF download</li><li>WhatsApp sharing</li><li>No sign-up</li></ul>
  </div>
  <div class="shot" id="heroShot" hidden><img id="heroImg" alt="Sample marriage biodata template"></div>
@@ -120,7 +120,8 @@ footer a{margin:0 10px;text-decoration:none}
 
 <script>
 document.addEventListener('click',e=>{const a=e.target.closest('[data-cta]');if(!a)return;let t;try{t=new URL(a.href,location).searchParams.get('tpl')}catch(x){}
- track('cta_click',{location:a.closest('nav')?'nav':a.closest('.hero')?'hero':a.closest('.final')?'closing_cta':a.closest('#grid')?'template_card':'other',template:t||''})});
+ track('cta_click',{location:a.closest('nav')?'nav':a.closest('.hero')?'hero':a.closest('.final')?'closing_cta':a.closest('#grid')?'template_card':'other',template:t||'',cta:a.dataset.cta||(a.closest('#grid')?'template_card':'create_biodata')})});
+if('IntersectionObserver' in window){const ts=document.getElementById('templates'),io=new IntersectionObserver(en=>{if(en.some(x=>x.isIntersecting)){track('templates_view');io.disconnect()}},{threshold:.25});if(ts)io.observe(ts)}
 document.querySelectorAll('#faq details').forEach((d,i)=>d.addEventListener('toggle',()=>{if(d.open)track('faq_open',{question:i+1})}));
 const sd={};addEventListener('scroll',()=>{const p=(scrollY+innerHeight)/document.documentElement.scrollHeight*100;[50,90].forEach(t=>{if(p>=t&&!sd[t]){sd[t]=1;track('scroll_depth',{percent:t})}})},{passive:true});
 (async function(){
